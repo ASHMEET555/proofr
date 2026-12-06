@@ -1,0 +1,2 @@
+id,startup_id,name,role,bio,bio_url,profile_url,email,email_type,confidence,verification_status,verification_detail,contact_source_url,last_verified
+nila-ada,nila,Ada Lovelace,Founder,,,,ada@nila.example,personal,publicly_confirmed,inferred,,https://nila.example/contact,2026-12-06

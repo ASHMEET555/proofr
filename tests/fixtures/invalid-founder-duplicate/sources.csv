@@ -1,0 +1,7 @@
+id,entity_type,entity_id,field,url,fact,collected_on,confidence
+ev-one-website,startup,one,website,https://one.example,https://one.example,2026-12-06,recorded
+ev-one-description,startup,one,description,https://one.example/about,One description,2026-12-06,recorded
+ev-jane-a-name,founder,jane-a,name,https://one.example/about,Jane Doe,2026-12-06,recorded
+ev-jane-a-role,founder,jane-a,role,https://one.example/about,Founder,2026-12-06,recorded
+ev-jane-b-name,founder,jane-b,name,https://one.example/about,Jane Doe,2026-12-06,recorded
+ev-jane-b-role,founder,jane-b,role,https://one.example/about,Co-founder,2026-12-06,recorded

@@ -1,0 +1,11 @@
+id,entity_type,entity_id,field,url,fact,collected_on,confidence
+ev-nila-website,startup,nila,website,https://nila.example,https://nila.example,2026-12-06,recorded
+ev-nila-description,startup,nila,description,https://nila.example/about,"Tools, for students",2026-12-06,recorded
+ev-north-website,startup,northwind,website,https://www.Northwind.example,https://www.Northwind.example,2026-12-06,recorded
+ev-north-description,startup,northwind,description,https://northwind.example/about,Payments for local shops,2026-12-06,recorded
+ev-ada-name,founder,nila-ada,name,https://nila.example/about,Ada Lovelace,2026-12-06,recorded
+ev-ada-role,founder,nila-ada,role,https://nila.example/about,Founder,2026-12-06,recorded
+ev-grace-name,founder,nila-grace,name,https://nila.example/about,Grace Hopper,2026-12-06,recorded
+ev-grace-role,founder,nila-grace,role,https://nila.example/about,Co-founder,2026-12-06,recorded
+ev-alan-name,founder,northwind-alan,name,https://northwind.example/about,Alan Turing,2026-12-06,recorded
+ev-alan-role,founder,northwind-alan,role,https://northwind.example/about,Founder,2026-12-06,recorded

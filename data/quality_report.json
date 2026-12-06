@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-06T21:42:14.318Z",
+  "databasePath": "data/aagaz.db",
+  "startups": 15,
+  "founders": 34,
+  "websites": 15,
+  "evidenceRows": 114,
+  "confidence": {
+    "publicly_confirmed": 0,
+    "domain_valid": 0,
+    "inferred": 0,
+    "unverified": 0,
+    "invalid": 0,
+    "unknown": 34,
+    "missing": 0
+  },
+  "emailType": {
+    "personal": 0,
+    "role": 0,
+    "unknown": 0,
+    "none": 34,
+    "missing": 0
+  },
+  "startupsWithRequiredEvidence": 15,
+  "foundersWithRequiredEvidence": 34,
+  "startupEvidenceCoveragePercent": 100,
+  "founderEvidenceCoveragePercent": 100
+}

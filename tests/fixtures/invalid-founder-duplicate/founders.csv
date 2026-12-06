@@ -1,0 +1,3 @@
+id,startup_id,name,role,bio,bio_url,profile_url,email,email_type,confidence,verification_status,verification_detail,contact_source_url,last_verified
+jane-a,one,Jane Doe,Founder,,,,,none,unknown,unknown,,,2026-12-06
+jane-b,one,Jane  Doe,Co-founder,,,,,none,unknown,unknown,,,2026-12-06

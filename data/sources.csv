@@ -1,0 +1,115 @@
+id,entity_type,entity_id,field,url,fact,collected_on,confidence
+ev-startup-postman-website,startup,postman,website,https://www.postman.com/company/,https://www.postman.com/company/,2026-12-07,recorded
+ev-startup-postman-description,startup,postman,description,https://www.postman.com/company/,"Postman is an API platform for building and using APIs. The company page says it is headquartered in San Francisco and was founded in Bangalore, where it still has an office.",2026-12-07,recorded
+ev-startup-postman-hq-city,startup,postman,hq_city,https://www.postman.com/company/,San Francisco,2026-12-07,recorded
+ev-startup-postman-funding-note,startup,postman,funding_note,https://www.postman.com/company/,Closed a $225 million Series D led by Insight Partners.,2026-12-07,recorded
+ev-startup-chargebee-website,startup,chargebee,website,https://www.chargebee.com/company/,https://www.chargebee.com/company/,2026-12-07,recorded
+ev-startup-chargebee-description,startup,chargebee,description,https://www.chargebee.com/company/,"Chargebee provides the revenue infrastructure for AI, SaaS, and consumer subscription businesses.",2026-12-07,recorded
+ev-startup-clevertap-website,startup,clevertap,website,https://clevertap.com/about-us/,https://clevertap.com/about-us/,2026-12-07,recorded
+ev-startup-clevertap-description,startup,clevertap,description,https://clevertap.com/about-us/,"CleverTap is an all-in-one customer engagement platform. The about page says it was founded in 2013, lists San Francisco as global headquarters, and also lists Mumbai and Bengaluru.",2026-12-07,recorded
+ev-startup-clevertap-hq-city,startup,clevertap,hq_city,https://clevertap.com/about-us/,San Francisco,2026-12-07,recorded
+ev-startup-clevertap-founded-year,startup,clevertap,founded_year,https://clevertap.com/about-us/,2013,2026-12-07,recorded
+ev-startup-clevertap-funding-note,startup,clevertap,funding_note,https://clevertap.com/about-us/,Raised US$105 million in Series D funding led by CDPQ in August 2022.,2026-12-07,recorded
+ev-startup-practo-website,startup,practo,website,https://www.practo.com/company/leadership,https://www.practo.com/company/leadership,2026-12-07,recorded
+ev-startup-practo-description,startup,practo,description,https://www.practo.com/company/leadership,"Practo's leadership page describes it as India's first digital healthcare company, building software so people can reach doctors and care.",2026-12-07,recorded
+ev-startup-practo-founded-year,startup,practo,founded_year,https://www.practo.com/company/leadership,2008,2026-12-07,recorded
+ev-startup-sarvam-website,startup,sarvam,website,https://www.sarvam.ai/about-us,https://www.sarvam.ai/about-us,2026-12-07,recorded
+ev-startup-sarvam-description,startup,sarvam,description,https://www.sarvam.ai/about-us,"Sarvam builds a full-stack AI platform developed, deployed, and governed in India. The about page lists an address in Indiranagar, Bengaluru.",2026-12-07,recorded
+ev-startup-sarvam-hq-city,startup,sarvam,hq_city,https://www.sarvam.ai/about-us,Bengaluru,2026-12-07,recorded
+ev-startup-sarvam-founded-year,startup,sarvam,founded_year,https://www.sarvam.ai/about-us,2023,2026-12-07,recorded
+ev-startup-decentro-website,startup,decentro,website,https://decentro.tech/global/about,https://decentro.tech/global/about,2026-12-07,recorded
+ev-startup-decentro-description,startup,decentro,description,https://decentro.tech/global/about,"Decentro offers payment and reconciliation APIs so brands can launch fintech products without spending months on separate bank integrations. The page lists work hubs in Bangalore, Delhi-NCR, Mumbai, and GIFT City.",2026-12-07,recorded
+ev-startup-whatfix-website,startup,whatfix,website,https://www.whatfix.com/about-us,https://www.whatfix.com/about-us,2026-12-07,recorded
+ev-startup-whatfix-description,startup,whatfix,description,https://www.whatfix.com/about-us,Whatfix is a digital adoption platform that guides people inside enterprise software. The company says it was co-founded in 2014 and that its CEO is based in India.,2026-12-07,recorded
+ev-startup-whatfix-founded-year,startup,whatfix,founded_year,https://www.whatfix.com/about-us,2014,2026-12-07,recorded
+ev-startup-setu-website,startup,setu,website,https://setu.co/about,https://setu.co/about,2026-12-07,recorded
+ev-startup-setu-description,startup,setu,description,https://setu.co/about,"Setu builds APIs for account aggregation, KYC, UPI, and Bharat Connect so financial institutions can offer digital services.",2026-12-07,recorded
+ev-startup-hasura-website,startup,hasura,website,https://hasura.io/about/,https://hasura.io/about/,2026-12-07,recorded
+ev-startup-hasura-description,startup,hasura,description,https://hasura.io/about/,Hasura composes a GraphQL API over databases and services so application teams can ship data access faster. The about page says the team has offices in San Francisco and Bangalore.,2026-12-07,recorded
+ev-startup-yellow-ai-website,startup,yellow-ai,website,https://yellow.ai/about-us/,https://yellow.ai/about-us/,2026-12-07,recorded
+ev-startup-yellow-ai-description,startup,yellow-ai,description,https://yellow.ai/about-us/,"Yellow.ai is an agentic AI platform for customer-service automation. It began in 2016 as Yellow Messenger. The about page lists an office in Koramangala, Bengaluru.",2026-12-07,recorded
+ev-startup-yellow-ai-hq-city,startup,yellow-ai,hq_city,https://yellow.ai/about-us/,Bengaluru,2026-12-07,recorded
+ev-startup-yellow-ai-founded-year,startup,yellow-ai,founded_year,https://yellow.ai/about-us/,2016,2026-12-07,recorded
+ev-startup-yellow-ai-funding-note,startup,yellow-ai,funding_note,https://yellow.ai/about-us/,Raised $4 million in Series A funding.,2026-12-07,recorded
+ev-startup-skyroot-website,startup,skyroot,website,https://skyroot.in/about,https://skyroot.in/about,2026-12-07,recorded
+ev-startup-skyroot-description,startup,skyroot,description,https://skyroot.in/about,"Skyroot builds on-demand launch vehicles for small satellites. Its about page says the headquarters and operations nerve center are in Hyderabad, India.",2026-12-07,recorded
+ev-startup-skyroot-hq-city,startup,skyroot,hq_city,https://skyroot.in/about,Hyderabad,2026-12-07,recorded
+ev-startup-innovaccer-website,startup,innovaccer,website,https://www.innovaccer.com/about,https://www.innovaccer.com/about,2026-12-07,recorded
+ev-startup-innovaccer-description,startup,innovaccer,description,https://www.innovaccer.com/about,Innovaccer works on data flow for healthcare outcomes. The about page labels San Francisco as headquarters and also lists a Bengaluru office.,2026-12-07,recorded
+ev-startup-innovaccer-hq-city,startup,innovaccer,hq_city,https://www.innovaccer.com/about,San Francisco,2026-12-07,recorded
+ev-startup-phonepe-website,startup,phonepe,website,https://www.phonepe.com/about-us,https://www.phonepe.com/about-us,2026-12-07,recorded
+ev-startup-phonepe-description,startup,phonepe,description,https://www.phonepe.com/about-us,"PhonePe is an India-headquartered digital payments platform. The about page says the business has expanded into insurance, lending, and wealth.",2026-12-07,recorded
+ev-startup-masai-website,startup,masai,website,https://www.masaischool.com/about,https://www.masaischool.com/about,2026-12-07,recorded
+ev-startup-masai-description,startup,masai,description,https://www.masaischool.com/about,Masai is a Bengaluru-based career-education company. Its about page says it was founded in June 2019 and runs programs in software and data.,2026-12-07,recorded
+ev-startup-masai-hq-city,startup,masai,hq_city,https://www.masaischool.com/about,Bengaluru,2026-12-07,recorded
+ev-startup-masai-founded-year,startup,masai,founded_year,https://www.masaischool.com/about,2019,2026-12-07,recorded
+ev-startup-gupshup-website,startup,gupshup,website,https://www.gupshup.io/about,https://www.gupshup.io/about,2026-12-07,recorded
+ev-startup-gupshup-description,startup,gupshup,description,https://www.gupshup.io/about,"Gupshup's about page says the company was born in India and builds conversational messaging, with India listed among its offices.",2026-12-07,recorded
+ev-founder-postman-abhinav-asthana-name,founder,postman-abhinav-asthana,name,https://www.postman.com/company/,Abhinav Asthana,2026-12-07,recorded
+ev-founder-postman-abhinav-asthana-role,founder,postman-abhinav-asthana,role,https://www.postman.com/company/,CEO and co-founder,2026-12-07,recorded
+ev-founder-postman-ankit-sobti-name,founder,postman-ankit-sobti,name,https://www.postman.com/company/,Ankit Sobti,2026-12-07,recorded
+ev-founder-postman-ankit-sobti-role,founder,postman-ankit-sobti,role,https://www.postman.com/company/,Co-founder,2026-12-07,recorded
+ev-founder-postman-abhijit-kane-name,founder,postman-abhijit-kane,name,https://www.postman.com/company/,Abhijit Kane,2026-12-07,recorded
+ev-founder-postman-abhijit-kane-role,founder,postman-abhijit-kane,role,https://www.postman.com/company/,Co-founder,2026-12-07,recorded
+ev-founder-chargebee-krish-subramanian-name,founder,chargebee-krish-subramanian,name,https://www.chargebee.com/company/,Krish Subramanian,2026-12-07,recorded
+ev-founder-chargebee-krish-subramanian-role,founder,chargebee-krish-subramanian,role,https://www.chargebee.com/company/,CEO and Co-founder,2026-12-07,recorded
+ev-founder-chargebee-rajaraman-santhanam-name,founder,chargebee-rajaraman-santhanam,name,https://www.chargebee.com/company/,Rajaraman Santhanam,2026-12-07,recorded
+ev-founder-chargebee-rajaraman-santhanam-role,founder,chargebee-rajaraman-santhanam,role,https://www.chargebee.com/company/,CPO and Co-founder,2026-12-07,recorded
+ev-founder-chargebee-saravanan-kp-name,founder,chargebee-saravanan-kp,name,https://www.chargebee.com/company/,Saravanan KP,2026-12-07,recorded
+ev-founder-chargebee-saravanan-kp-role,founder,chargebee-saravanan-kp,role,https://www.chargebee.com/company/,CTO and Co-founder,2026-12-07,recorded
+ev-founder-clevertap-sunil-thomas-name,founder,clevertap-sunil-thomas,name,https://clevertap.com/about-us/,Sunil Thomas,2026-12-07,recorded
+ev-founder-clevertap-sunil-thomas-role,founder,clevertap-sunil-thomas,role,https://clevertap.com/about-us/,Co-founder and CEO,2026-12-07,recorded
+ev-founder-clevertap-anand-jain-name,founder,clevertap-anand-jain,name,https://clevertap.com/about-us/,Anand Jain,2026-12-07,recorded
+ev-founder-clevertap-anand-jain-role,founder,clevertap-anand-jain,role,https://clevertap.com/about-us/,Co-founder and Chief Marketing Officer,2026-12-07,recorded
+ev-founder-clevertap-suresh-kondamudi-name,founder,clevertap-suresh-kondamudi,name,https://clevertap.com/about-us/,Suresh Kondamudi,2026-12-07,recorded
+ev-founder-clevertap-suresh-kondamudi-role,founder,clevertap-suresh-kondamudi,role,https://clevertap.com/about-us/,Co-founder and CTO,2026-12-07,recorded
+ev-founder-practo-shashank-nd-name,founder,practo-shashank-nd,name,https://www.practo.com/company/leadership,Shashank ND,2026-12-07,recorded
+ev-founder-practo-shashank-nd-role,founder,practo-shashank-nd,role,https://www.practo.com/company/leadership,Founder and CEO,2026-12-07,recorded
+ev-founder-practo-abhinav-lal-name,founder,practo-abhinav-lal,name,https://www.practo.com/company/leadership,Abhinav Lal,2026-12-07,recorded
+ev-founder-practo-abhinav-lal-role,founder,practo-abhinav-lal,role,https://www.practo.com/company/leadership,CTO,2026-12-07,recorded
+ev-founder-practo-siddhartha-nihalani-name,founder,practo-siddhartha-nihalani,name,https://www.practo.com/company/leadership,Siddhartha Nihalani,2026-12-07,recorded
+ev-founder-practo-siddhartha-nihalani-role,founder,practo-siddhartha-nihalani,role,https://www.practo.com/company/leadership,Co-founder,2026-12-07,recorded
+ev-founder-sarvam-vivek-raghavan-name,founder,sarvam-vivek-raghavan,name,https://www.sarvam.ai/about-us,Dr. Vivek Raghavan,2026-12-07,recorded
+ev-founder-sarvam-vivek-raghavan-role,founder,sarvam-vivek-raghavan,role,https://www.sarvam.ai/about-us,Founder,2026-12-07,recorded
+ev-founder-sarvam-pratyush-kumar-name,founder,sarvam-pratyush-kumar,name,https://www.sarvam.ai/about-us,Dr. Pratyush Kumar,2026-12-07,recorded
+ev-founder-sarvam-pratyush-kumar-role,founder,sarvam-pratyush-kumar,role,https://www.sarvam.ai/about-us,Founder,2026-12-07,recorded
+ev-founder-decentro-rohit-taneja-name,founder,decentro-rohit-taneja,name,https://decentro.tech/global/about,Rohit Taneja,2026-12-07,recorded
+ev-founder-decentro-rohit-taneja-role,founder,decentro-rohit-taneja,role,https://decentro.tech/global/about,Co-Founder and CEO,2026-12-07,recorded
+ev-founder-decentro-pratik-daudkhane-name,founder,decentro-pratik-daudkhane,name,https://decentro.tech/global/about,Pratik Daudkhane,2026-12-07,recorded
+ev-founder-decentro-pratik-daudkhane-role,founder,decentro-pratik-daudkhane,role,https://decentro.tech/global/about,Co-Founder,2026-12-07,recorded
+ev-founder-whatfix-vara-kumar-namburu-name,founder,whatfix-vara-kumar-namburu,name,https://www.whatfix.com/about-us,Vara Kumar Namburu,2026-12-07,recorded
+ev-founder-whatfix-vara-kumar-namburu-role,founder,whatfix-vara-kumar-namburu,role,https://www.whatfix.com/about-us,Co-founder and Chief Executive Officer,2026-12-07,recorded
+ev-founder-whatfix-khadim-batti-name,founder,whatfix-khadim-batti,name,https://www.whatfix.com/about-us,Khadim Batti,2026-12-07,recorded
+ev-founder-whatfix-khadim-batti-role,founder,whatfix-khadim-batti,role,https://www.whatfix.com/about-us,Co-founder and Founding Chief Executive Officer,2026-12-07,recorded
+ev-founder-setu-ramkumar-thirumurthi-name,founder,setu-ramkumar-thirumurthi,name,https://setu.co/team,Ramkumar Thirumurthi,2026-12-07,recorded
+ev-founder-setu-ramkumar-thirumurthi-role,founder,setu-ramkumar-thirumurthi,role,https://setu.co/team,CRO,2026-12-07,recorded
+ev-founder-setu-vijeth-pandit-name,founder,setu-vijeth-pandit,name,https://setu.co/team,Vijeth Pandit,2026-12-07,recorded
+ev-founder-setu-vijeth-pandit-role,founder,setu-vijeth-pandit,role,https://setu.co/team,CPO,2026-12-07,recorded
+ev-founder-setu-prashanth-nimmagadda-name,founder,setu-prashanth-nimmagadda,name,https://setu.co/team,Prashanth Nimmagadda,2026-12-07,recorded
+ev-founder-setu-prashanth-nimmagadda-role,founder,setu-prashanth-nimmagadda,role,https://setu.co/team,CTO,2026-12-07,recorded
+ev-founder-hasura-tanmai-gopal-name,founder,hasura-tanmai-gopal,name,https://hasura.io/blog/,Tanmai Gopal,2026-12-07,recorded
+ev-founder-hasura-tanmai-gopal-role,founder,hasura-tanmai-gopal,role,https://hasura.io/blog/,Co-founder,2026-12-07,recorded
+ev-founder-yellow-ai-raghu-ravinutala-name,founder,yellow-ai-raghu-ravinutala,name,https://yellow.ai/about-us/,Raghu Ravinutala,2026-12-07,recorded
+ev-founder-yellow-ai-raghu-ravinutala-role,founder,yellow-ai-raghu-ravinutala,role,https://yellow.ai/about-us/,Chief Executive Officer and Co-founder,2026-12-07,recorded
+ev-founder-yellow-ai-jaya-kishore-reddy-name,founder,yellow-ai-jaya-kishore-reddy,name,https://yellow.ai/about-us/,Jaya Kishore Reddy,2026-12-07,recorded
+ev-founder-yellow-ai-jaya-kishore-reddy-role,founder,yellow-ai-jaya-kishore-reddy,role,https://yellow.ai/about-us/,Chief Product Officer and Co-founder,2026-12-07,recorded
+ev-founder-skyroot-pawan-kumar-chandana-name,founder,skyroot-pawan-kumar-chandana,name,https://skyroot.in/about,Pawan Kumar Chandana,2026-12-07,recorded
+ev-founder-skyroot-pawan-kumar-chandana-role,founder,skyroot-pawan-kumar-chandana,role,https://skyroot.in/about,Co-Founder and CEO,2026-12-07,recorded
+ev-founder-skyroot-naga-bharath-daka-name,founder,skyroot-naga-bharath-daka,name,https://skyroot.in/about,Naga Bharath Daka,2026-12-07,recorded
+ev-founder-skyroot-naga-bharath-daka-role,founder,skyroot-naga-bharath-daka,role,https://skyroot.in/about,Co-founder and CTO,2026-12-07,recorded
+ev-founder-innovaccer-abhinav-shashank-name,founder,innovaccer-abhinav-shashank,name,https://www.innovaccer.com/about,Abhinav Shashank,2026-12-07,recorded
+ev-founder-innovaccer-abhinav-shashank-role,founder,innovaccer-abhinav-shashank,role,https://www.innovaccer.com/about,CEO and Co-founder,2026-12-07,recorded
+ev-founder-innovaccer-sandeep-gupta-name,founder,innovaccer-sandeep-gupta,name,https://innovaccer.com/leadership,Sandeep Gupta,2026-12-07,recorded
+ev-founder-innovaccer-sandeep-gupta-role,founder,innovaccer-sandeep-gupta,role,https://innovaccer.com/leadership,Co-founder and President,2026-12-07,recorded
+ev-founder-phonepe-sameer-nigam-name,founder,phonepe-sameer-nigam,name,https://www.phonepe.com/about-us,Sameer Nigam,2026-12-07,recorded
+ev-founder-phonepe-sameer-nigam-role,founder,phonepe-sameer-nigam,role,https://www.phonepe.com/about-us,"Founder, Whole-time Director and Chief Executive Officer",2026-12-07,recorded
+ev-founder-phonepe-rahul-chari-name,founder,phonepe-rahul-chari,name,https://www.phonepe.com/about-us,Rahul Chari,2026-12-07,recorded
+ev-founder-phonepe-rahul-chari-role,founder,phonepe-rahul-chari,role,https://www.phonepe.com/about-us,"Founder, Whole-time Director and Chief Technology Officer",2026-12-07,recorded
+ev-founder-masai-prateek-shukla-name,founder,masai-prateek-shukla,name,https://www.masaischool.com/about,Prateek Shukla,2026-12-07,recorded
+ev-founder-masai-prateek-shukla-role,founder,masai-prateek-shukla,role,https://www.masaischool.com/about,Co-founder and CEO,2026-12-07,recorded
+ev-founder-masai-nrupul-dev-name,founder,masai-nrupul-dev,name,https://www.masaischool.com/about,Nrupul Dev,2026-12-07,recorded
+ev-founder-masai-nrupul-dev-role,founder,masai-nrupul-dev,role,https://www.masaischool.com/about,"Co-founder, CTO and Head of Data",2026-12-07,recorded
+ev-founder-masai-yogesh-bhat-name,founder,masai-yogesh-bhat,name,https://www.masaischool.com/about,Yogesh Bhat,2026-12-07,recorded
+ev-founder-masai-yogesh-bhat-role,founder,masai-yogesh-bhat,role,https://www.masaischool.com/about,"Co-founder and SVP, Partnerships",2026-12-07,recorded
+ev-founder-gupshup-beerud-sheth-name,founder,gupshup-beerud-sheth,name,https://www.gupshup.io/about,Beerud Sheth,2026-12-07,recorded
+ev-founder-gupshup-beerud-sheth-role,founder,gupshup-beerud-sheth,role,https://www.gupshup.io/about,Co-Founder and Chief Executive Officer,2026-12-07,recorded

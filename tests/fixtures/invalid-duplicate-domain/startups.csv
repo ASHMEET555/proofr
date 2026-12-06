@@ -1,0 +1,3 @@
+id,name,website,domain,industry,description,hq_city,hq_region,founded_year,stage,employee_count,funding_note,careers_url,hiring_note,hiring_source_url,tags,source_url,last_verified
+alpha,Alpha,https://www.Example.com,www.Example.com,software,Alpha tools,,,,,,,,,,alpha,https://example.com/alpha,2026-12-06
+beta,Beta,https://example.com,example.com,software,Beta tools,,,,,,,,,,beta,https://example.com/beta,2026-12-06

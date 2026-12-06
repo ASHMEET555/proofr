@@ -1,0 +1,5 @@
+id,entity_type,entity_id,field,url,fact,collected_on,confidence
+ev-nila-website,startup,nila,website,https://nila.example,https://nila.example,2026-12-06,recorded
+ev-nila-description,startup,nila,description,https://nila.example/about,A description,2026-12-06,recorded
+ev-ada-name,founder,nila-ada,name,https://nila.example/about,Ada Lovelace,2026-12-06,recorded
+ev-ada-role,founder,nila-ada,role,https://nila.example/about,Founder,2026-12-06,recorded

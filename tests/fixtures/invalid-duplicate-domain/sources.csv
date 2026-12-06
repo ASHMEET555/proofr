@@ -1,0 +1,9 @@
+id,entity_type,entity_id,field,url,fact,collected_on,confidence
+ev-alpha-website,startup,alpha,website,https://www.Example.com,https://www.Example.com,2026-12-06,recorded
+ev-alpha-description,startup,alpha,description,https://example.com/alpha,Alpha tools,2026-12-06,recorded
+ev-beta-website,startup,beta,website,https://example.com,https://example.com,2026-12-06,recorded
+ev-beta-description,startup,beta,description,https://example.com/beta,Beta tools,2026-12-06,recorded
+ev-alpha-name,founder,alpha-a,name,https://example.com/alpha,Ada Lovelace,2026-12-06,recorded
+ev-alpha-role,founder,alpha-a,role,https://example.com/alpha,Founder,2026-12-06,recorded
+ev-beta-name,founder,beta-b,name,https://example.com/beta,Alan Turing,2026-12-06,recorded
+ev-beta-role,founder,beta-b,role,https://example.com/beta,Founder,2026-12-06,recorded
