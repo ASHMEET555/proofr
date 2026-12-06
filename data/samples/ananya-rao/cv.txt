@@ -1,0 +1,18 @@
+Ananya Rao
+Full-stack engineer targeting Indian developer-tools and fintech startups.
+
+Education
+B.Tech Computer Science, IIT Madras, 2022
+
+Experience
+Software Engineer, API platform team, Bangalore, 2022–2024
+Built TypeScript services, React dashboards, and REST APIs for payments infrastructure.
+
+Skills
+TypeScript, React, Node.js, PostgreSQL, REST APIs, API design, system design
+
+Projects
+Open-source CLI for mocking HTTP APIs during integration tests.
+
+Goals
+Join a product-minded startup building APIs, developer tools, or fintech infrastructure in India.

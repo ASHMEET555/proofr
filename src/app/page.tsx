@@ -19,7 +19,7 @@ export default async function Home() {
         <p className="max-w-2xl text-base leading-7 text-muted-foreground">
           Aagaz is a single-user desk for turning a background into a sourced list of Indian
           startup founders, a reason for each match, and a draft you review before anything is
-          sent. This screen is the foundation. Discovery and email drafts come next.
+          sent. Profile and discovery are live. Founder emails come next.
         </p>
       </div>
       <Card>
@@ -41,8 +41,7 @@ export default async function Home() {
               : database.message}
           </p>
           <p className="text-sm leading-6 text-muted-foreground">
-            The CSV in data/ is a fictional two-company fixture so the loader can be tested. It is
-            not the Indian startup sample.
+            Load your profile on /profile, then rank startups on /discover.
           </p>
         </CardContent>
       </Card>

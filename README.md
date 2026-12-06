@@ -1,6 +1,6 @@
 # Aagaz
 
-A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0 and Phase 1 are in place: the Next.js app boots, SQLite is connected, and CSV files can be validated and loaded. Profile upload, discovery, and email drafts are later phases.
+A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–4 are in place: SQLite directory load, CV profile upload, and weighted discovery. Founder emails and outreach tracker are later phases.
 
 The files in `data/` are a sourced sample of 24 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
 
@@ -30,6 +30,9 @@ Open http://localhost:3000. The home page runs `SELECT 1` and reports whether fo
 - `npm run db:seed` validates `data/*.csv` and upserts startups, founders, and evidence. It keeps the local profile and outreach for founders that are still in the file.
 - `npm run db:reset` deletes profile, outreach, and directory rows, then loads `data/*.csv` again.
 - `npm run data:report` writes `data/quality_report.json` from the database.
+- `npm run matching:examples` prints two scorer examples for `docs/matching_methodology.md`.
+
+Routes: `/profile` (upload or load sample CV), `/discover` (ranked startups).
 
 Tests use temporary databases. They do not reset `data/aagaz.db`.
 

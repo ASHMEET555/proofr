@@ -22,6 +22,14 @@
 - Decisions: Validation runs before any write, so a bad file does not open a transaction. Reset deletes profile and outreach. Seed keeps them, and deletes outreach only for founders removed from the file. Evidence is replaced on each load. `evidence` has no foreign key because it points at two tables; the loader checks the ids.
 - Next: Phase 2. Replace the fixture with sourced Indian startups.
 
+## Phase 3 — Profile
+
+CV upload (`unpdf`, `mammoth`, `.txt`), section parser, `/profile`, APIs `POST /api/profile/cv`, `PUT /api/profile`, sample loader `data/samples/ananya-rao/cv.txt`.
+
+## Phase 4 — Discovery
+
+Weighted scorer, `/discover` filters, `npm run matching:examples`, `docs/matching_methodology.md`.
+
 ## Phase 2 — Dataset
 
 - Researched: Official about, leadership, team, and contact pages, read on 7 December 2026 with Exa page reads and direct fetches. Company directories and news were not used as facts.
