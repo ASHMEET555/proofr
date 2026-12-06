@@ -15,7 +15,7 @@ export function SiteNav() {
         </Link>
         <nav className="flex flex-wrap gap-4 text-sm text-muted-foreground">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-foreground">
+            <Link key={`${link.label}:${link.href}`} href={link.href} className="hover:text-foreground">
               {link.label}
             </Link>
           ))}

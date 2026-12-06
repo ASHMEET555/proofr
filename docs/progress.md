@@ -28,7 +28,18 @@ CV upload (`unpdf`, `mammoth`, `.txt`), section parser, `/profile`, APIs `POST /
 
 ## Phase 4 — Discovery
 
-Weighted scorer, `/discover` filters, `npm run matching:examples`, `docs/matching_methodology.md`.
+Weighted scorer, `/discover` filters, founder links, `npm run matching:examples`, `docs/matching_methodology.md` with script-generated examples.
+
+## Phase 5 — Founder profiles and email generation
+
+- Researched: Existing scorer, schema, and assignment brief email rules only.
+- Implemented: `/founders/[id]`, `/outreach/[id]`, `src/lib/email/*`, `src/lib/outreach/repository.ts`, `POST /api/outreach`, `PATCH /api/outreach/[id]`, grounding checks, overlap/conservative templates, deterministic regeneration.
+- Files: `src/app/founders/[id]/page.tsx`, `src/app/outreach/[id]/page.tsx`, `src/app/api/outreach/**`, `src/lib/founders/*`, `src/components/draft-email-button.tsx`, `src/components/outreach-editor.tsx`, `tests/unit/email.test.ts`, `tests/unit/email-grounding.test.ts`, `tests/unit/outreach-api.test.ts`.
+- Tests: `npm test` 29 passed. `npm run lint` and `npm run build` pass after Phase 5.
+- Results: End-to-end path Discover → founder → draft → edit/save/regenerate/mark ready works locally. No send route. Phase 0–1 gates still pass on temp DB in Vitest.
+- Problems: Phase 2 still 24 startups (below 30). No committed PDF fixture for Ananya. Dataset has 0 hiring notes so hiring overlap is untested on real rows.
+- Decisions: One outreach row per founder (upsert). Manual edits skip re-grounding. `test_sent` blocked on PATCH. Match scoring reused via `scoreStartupDetailed`.
+- Next: Phase 6 send guard and simulation; Phase 7 polish and Playwright.
 
 ## Phase 2 — Dataset
 

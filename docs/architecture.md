@@ -25,7 +25,7 @@ flowchart LR
   Tracker --> DB
 ```
 
-Phases 0 and 1 implement the shell, the database, and the directory loader. The CV parser, scorer, templates, and send guard are specified and not built yet.
+Phases 0–1 implement the shell, database, and directory loader. Phases 3–5 implement profile upload, weighted discovery, founder profiles, and grounded email drafts. Send guard and outreach sending are Phase 6.
 
 ## Stack
 

@@ -51,8 +51,15 @@ export function getUserProfile(): UserProfile | null {
       `SELECT id, kind, text, source, sort_order AS sortOrder
        FROM profile_facts ORDER BY sort_order ASC, id ASC`,
     )
-    .all() as ProfileFact[];
-  return rowToProfile(row, factRows);
+    .all() as Array<Record<string, SqlValue>>;
+  const facts: ProfileFact[] = factRows.map((fact) => ({
+    id: String(fact.id),
+    kind: fact.kind as ProfileFact["kind"],
+    text: String(fact.text),
+    source: fact.source as ProfileFact["source"],
+    sortOrder: Number(fact.sortOrder ?? 0),
+  }));
+  return rowToProfile(row, facts);
 }
 
 export type ProfileUpdateInput = {

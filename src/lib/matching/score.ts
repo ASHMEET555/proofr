@@ -29,12 +29,27 @@ function locationHit(profile: UserProfile, startup: StartupRow): string[] {
   return profile.locations.filter((loc) => hay.includes(loc.toLowerCase()));
 }
 
-export function scoreStartup(profile: UserProfile, startup: StartupRow): { score: number; chips: MatchChip[] } {
+export type StartupScore = {
+  score: number;
+  chips: MatchChip[];
+  partials: Record<MatchFactor, number>;
+};
+
+export function scoreStartupDetailed(profile: UserProfile, startup: StartupRow): StartupScore {
   const chips: MatchChip[] = [];
+  const partials = {
+    skill: 0,
+    industry: 0,
+    token: 0,
+    goal: 0,
+    location: 0,
+    hiring: 0,
+  } satisfies Record<MatchFactor, number>;
   let score = 0;
   const corpus = startupCorpus(startup);
 
   const add = (factor: MatchFactor, partial: number, label: string, detail: string) => {
+    partials[factor] = partial;
     if (partial <= 0) return;
     score += partial * MATCH_WEIGHTS[factor];
     chips.push({ factor, label, detail });
@@ -76,5 +91,10 @@ export function scoreStartup(profile: UserProfile, startup: StartupRow): { score
     add("hiring", 1, "Hiring", `"${startup.hiringNote.slice(0, 80)}"`);
   }
 
-  return { score: Number(score.toFixed(4)), chips };
+  return { score: Number(score.toFixed(4)), chips, partials };
+}
+
+export function scoreStartup(profile: UserProfile, startup: StartupRow): { score: number; chips: MatchChip[] } {
+  const result = scoreStartupDetailed(profile, startup);
+  return { score: result.score, chips: result.chips };
 }

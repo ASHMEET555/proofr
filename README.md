@@ -1,6 +1,6 @@
 # Aagaz
 
-A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–4 are in place: SQLite directory load, CV profile upload, and weighted discovery. Founder emails and outreach tracker are later phases.
+A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–5 are in place: directory load, profile, discovery, founder profiles, and grounded email drafts (no sending). Outreach send guard and polish are later phases.
 
 The files in `data/` are a sourced sample of 24 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
 

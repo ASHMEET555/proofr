@@ -1,6 +1,6 @@
 # Implementation plan
 
-The assignment brief is the product source of truth. This file is the phase list and the gate for each phase. Phases 0 and 1 are implemented. Later phases are not.
+The assignment brief is the product source of truth. This file is the phase list and the gate for each phase. Phases 0–1, 3–5 are implemented in code. Phase 2 is partial (24 companies, floor 30). Phases 6–8 are not.
 
 ## Phase 0 — Foundation
 

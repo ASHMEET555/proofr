@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { INDUSTRIES } from "@/lib/ingest/constants";
+import { listAllFounders } from "@/lib/founders/repository";
 import { rankStartups } from "@/lib/matching/rank";
 import { getUserProfile } from "@/lib/profile/repository";
 
@@ -29,6 +30,12 @@ export default async function DiscoverPage({ searchParams }: Props) {
   const ranked = profile
     ? rankStartups(profile, { industry, query, hiringOnly, minScore })
     : [];
+  const foundersByStartup = new Map<string, ReturnType<typeof listAllFounders>>();
+  for (const founder of listAllFounders()) {
+    const list = foundersByStartup.get(founder.startupId) ?? [];
+    list.push(founder);
+    foundersByStartup.set(founder.startupId, list);
+  }
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-10">
@@ -102,6 +109,17 @@ export default async function DiscoverPage({ searchParams }: Props) {
                     <Badge key={`${row.startup.id}-${chip.factor}`} variant="outline" title={chip.detail}>
                       {chip.label}: {chip.detail}
                     </Badge>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {(foundersByStartup.get(row.startup.id) ?? []).map((founder) => (
+                    <Link
+                      key={founder.id}
+                      href={`/founders/${founder.id}`}
+                      className="text-sm underline underline-offset-2"
+                    >
+                      {founder.name}
+                    </Link>
                   ))}
                 </div>
               </li>
