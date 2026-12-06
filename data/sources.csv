@@ -45,6 +45,33 @@ ev-startup-masai-hq-city,startup,masai,hq_city,https://www.masaischool.com/about
 ev-startup-masai-founded-year,startup,masai,founded_year,https://www.masaischool.com/about,2019,2026-12-07,recorded
 ev-startup-gupshup-website,startup,gupshup,website,https://www.gupshup.io/about,https://www.gupshup.io/about,2026-12-07,recorded
 ev-startup-gupshup-description,startup,gupshup,description,https://www.gupshup.io/about,"Gupshup's about page says the company was born in India and builds conversational messaging, with India listed among its offices.",2026-12-07,recorded
+ev-startup-zerodha-website,startup,zerodha,website,https://zerodha.com/about/,https://zerodha.com/about/,2026-12-07,recorded
+ev-startup-zerodha-description,startup,zerodha,description,https://zerodha.com/about/,Zerodha's about page says Nithin Kamath bootstrapped and founded the brokerage in 2010. The same page gives a Bengaluru address.,2026-12-07,recorded
+ev-startup-zerodha-hq-city,startup,zerodha,hq_city,https://zerodha.com/about/,Bengaluru,2026-12-07,recorded
+ev-startup-zerodha-founded-year,startup,zerodha,founded_year,https://zerodha.com/about/,2010,2026-12-07,recorded
+ev-startup-upstox-website,startup,upstox,website,https://www.upstox.com/about/,https://www.upstox.com/about/,2026-12-07,recorded
+ev-startup-upstox-description,startup,upstox,description,https://www.upstox.com/about/,Upstox's about page introduces its founders and lists a Mumbai address with a support inbox.,2026-12-07,recorded
+ev-startup-upstox-hq-city,startup,upstox,hq_city,https://www.upstox.com/about/,Mumbai,2026-12-07,recorded
+ev-startup-fyers-website,startup,fyers,website,https://www.fyers.in/about,https://www.fyers.in/about,2026-12-07,recorded
+ev-startup-fyers-description,startup,fyers,description,https://www.fyers.in/about,"FYERS's about page says the company was started because Indian trading platforms were not keeping up, and that its headquarters were set up in Bengaluru.",2026-12-07,recorded
+ev-startup-fyers-hq-city,startup,fyers,hq_city,https://www.fyers.in/about,Bengaluru,2026-12-07,recorded
+ev-startup-acko-website,startup,acko,website,https://www.acko.com/about-us,https://www.acko.com/about-us,2026-12-07,recorded
+ev-startup-acko-description,startup,acko,description,https://www.acko.com/about-us,ACKO's about page lists its founders and includes the description Bengaluru-based insurtech.,2026-12-07,recorded
+ev-startup-acko-hq-city,startup,acko,hq_city,https://www.acko.com/about-us,Bengaluru,2026-12-07,recorded
+ev-startup-unacademy-website,startup,unacademy,website,https://www.unacademy.com/about,https://www.unacademy.com/about,2026-12-07,recorded
+ev-startup-unacademy-description,startup,unacademy,description,https://www.unacademy.com/about,Unacademy's about page says it is India's largest online learning platform and lists its co-founders under headquarters.,2026-12-07,recorded
+ev-startup-scaler-website,startup,scaler,website,https://www.scaler.com/about/,https://www.scaler.com/about/,2026-12-07,recorded
+ev-startup-scaler-description,startup,scaler,description,https://www.scaler.com/about/,Scaler's about page says it is an online upskilling platform founded by IIIT Hyderabad alumni Anshuman Singh and Abhimanyu Saxena.,2026-12-07,recorded
+ev-startup-enkash-website,startup,enkash,website,https://www.enkash.com/about-us,https://www.enkash.com/about-us,2026-12-07,recorded
+ev-startup-enkash-description,startup,enkash,description,https://www.enkash.com/about-us,"EnKash's about page says Hemant Vishnoi, Naveen Bindal, and Yadvendra Tyagi launched the company in 2018 to replace manual business payments. The page lists Gurgaon among its offices.",2026-12-07,recorded
+ev-startup-enkash-hq-city,startup,enkash,hq_city,https://www.enkash.com/about-us,Gurgaon,2026-12-07,recorded
+ev-startup-enkash-founded-year,startup,enkash,founded_year,https://www.enkash.com/about-us,2018,2026-12-07,recorded
+ev-startup-zoho-website,startup,zoho,website,https://www.zoho.com/aboutus.html,https://www.zoho.com/aboutus.html,2026-12-07,recorded
+ev-startup-zoho-description,startup,zoho,description,https://www.zoho.com/aboutus.html,"Zoho's about page says the company moved to its Estancia campus in Chennai, India, and names Tony Thomas as a co-founder.",2026-12-07,recorded
+ev-startup-zoho-hq-city,startup,zoho,hq_city,https://www.zoho.com/aboutus.html,Chennai,2026-12-07,recorded
+ev-startup-coverfox-website,startup,coverfox,website,https://www.coverfox.com/about,https://www.coverfox.com/about,2026-12-07,recorded
+ev-startup-coverfox-description,startup,coverfox,description,https://www.coverfox.com/about,"Coverfox's about page lists its founders and says the corporate office is in Mumbai, with other offices in Bangalore, Lucknow, and Gurgaon.",2026-12-07,recorded
+ev-startup-coverfox-hq-city,startup,coverfox,hq_city,https://www.coverfox.com/about,Mumbai,2026-12-07,recorded
 ev-founder-postman-abhinav-asthana-name,founder,postman-abhinav-asthana,name,https://www.postman.com/company/,Abhinav Asthana,2026-12-07,recorded
 ev-founder-postman-abhinav-asthana-role,founder,postman-abhinav-asthana,role,https://www.postman.com/company/,CEO and co-founder,2026-12-07,recorded
 ev-founder-postman-ankit-sobti-name,founder,postman-ankit-sobti,name,https://www.postman.com/company/,Ankit Sobti,2026-12-07,recorded
@@ -113,3 +140,39 @@ ev-founder-masai-yogesh-bhat-name,founder,masai-yogesh-bhat,name,https://www.mas
 ev-founder-masai-yogesh-bhat-role,founder,masai-yogesh-bhat,role,https://www.masaischool.com/about,"Co-founder and SVP, Partnerships",2026-12-07,recorded
 ev-founder-gupshup-beerud-sheth-name,founder,gupshup-beerud-sheth,name,https://www.gupshup.io/about,Beerud Sheth,2026-12-07,recorded
 ev-founder-gupshup-beerud-sheth-role,founder,gupshup-beerud-sheth,role,https://www.gupshup.io/about,Co-Founder and Chief Executive Officer,2026-12-07,recorded
+ev-founder-zerodha-nithin-kamath-name,founder,zerodha-nithin-kamath,name,https://zerodha.com/about/,Nithin Kamath,2026-12-07,recorded
+ev-founder-zerodha-nithin-kamath-role,founder,zerodha-nithin-kamath,role,https://zerodha.com/about/,"Founder, CEO",2026-12-07,recorded
+ev-founder-upstox-ravi-kumar-name,founder,upstox-ravi-kumar,name,https://www.upstox.com/about/,Ravi Kumar,2026-12-07,recorded
+ev-founder-upstox-ravi-kumar-role,founder,upstox-ravi-kumar,role,https://www.upstox.com/about/,Co-founder,2026-12-07,recorded
+ev-founder-upstox-ravi-kumar-email,founder,upstox-ravi-kumar,email,https://www.upstox.com/about/,support@upstox.com,2026-12-07,recorded
+ev-founder-fyers-tejas-khoday-name,founder,fyers-tejas-khoday,name,https://www.fyers.in/about,Tejas Khoday,2026-12-07,recorded
+ev-founder-fyers-tejas-khoday-role,founder,fyers-tejas-khoday,role,https://www.fyers.in/about,Co-founder and CEO,2026-12-07,recorded
+ev-founder-acko-varun-dua-name,founder,acko-varun-dua,name,https://www.acko.com/about-us,Varun Dua,2026-12-07,recorded
+ev-founder-acko-varun-dua-role,founder,acko-varun-dua,role,https://www.acko.com/about-us,Founder,2026-12-07,recorded
+ev-founder-acko-vishwanath-ramarao-name,founder,acko-vishwanath-ramarao,name,https://www.acko.com/about-us,Vishwanath Ramarao,2026-12-07,recorded
+ev-founder-acko-vishwanath-ramarao-role,founder,acko-vishwanath-ramarao,role,https://www.acko.com/about-us,Co-Founder,2026-12-07,recorded
+ev-founder-acko-ruchi-deepak-name,founder,acko-ruchi-deepak,name,https://www.acko.com/about-us,Ruchi Deepak,2026-12-07,recorded
+ev-founder-acko-ruchi-deepak-role,founder,acko-ruchi-deepak,role,https://www.acko.com/about-us,Founder Emeritus,2026-12-07,recorded
+ev-founder-unacademy-gaurav-munjal-name,founder,unacademy-gaurav-munjal,name,https://www.unacademy.com/about,Gaurav Munjal,2026-12-07,recorded
+ev-founder-unacademy-gaurav-munjal-role,founder,unacademy-gaurav-munjal,role,https://www.unacademy.com/about,Co-Founder and CEO,2026-12-07,recorded
+ev-founder-unacademy-gaurav-munjal-email,founder,unacademy-gaurav-munjal,email,https://www.unacademy.com/about,press@unacademy.com,2026-12-07,recorded
+ev-founder-unacademy-roman-saini-name,founder,unacademy-roman-saini,name,https://www.unacademy.com/about,Roman Saini,2026-12-07,recorded
+ev-founder-unacademy-roman-saini-role,founder,unacademy-roman-saini,role,https://www.unacademy.com/about,Co-Founder,2026-12-07,recorded
+ev-founder-unacademy-hemesh-singh-name,founder,unacademy-hemesh-singh,name,https://www.unacademy.com/about,Hemesh Singh,2026-12-07,recorded
+ev-founder-unacademy-hemesh-singh-role,founder,unacademy-hemesh-singh,role,https://www.unacademy.com/about,Co-Founder and CTO,2026-12-07,recorded
+ev-founder-scaler-anshuman-singh-name,founder,scaler-anshuman-singh,name,https://www.scaler.com/about/,Anshuman Singh,2026-12-07,recorded
+ev-founder-scaler-anshuman-singh-role,founder,scaler-anshuman-singh,role,https://www.scaler.com/about/,Founder,2026-12-07,recorded
+ev-founder-scaler-abhimanyu-saxena-name,founder,scaler-abhimanyu-saxena,name,https://www.scaler.com/about/,Abhimanyu Saxena,2026-12-07,recorded
+ev-founder-scaler-abhimanyu-saxena-role,founder,scaler-abhimanyu-saxena,role,https://www.scaler.com/about/,Co-founder,2026-12-07,recorded
+ev-founder-enkash-hemant-vishnoi-name,founder,enkash-hemant-vishnoi,name,https://www.enkash.com/about-us,Hemant Vishnoi,2026-12-07,recorded
+ev-founder-enkash-hemant-vishnoi-role,founder,enkash-hemant-vishnoi,role,https://www.enkash.com/about-us,Co-Founder,2026-12-07,recorded
+ev-founder-enkash-naveen-bindal-name,founder,enkash-naveen-bindal,name,https://www.enkash.com/about-us,Naveen Bindal,2026-12-07,recorded
+ev-founder-enkash-naveen-bindal-role,founder,enkash-naveen-bindal,role,https://www.enkash.com/about-us,Co-Founder,2026-12-07,recorded
+ev-founder-enkash-yadvendra-tyagi-name,founder,enkash-yadvendra-tyagi,name,https://www.enkash.com/about-us,Yadvendra Tyagi,2026-12-07,recorded
+ev-founder-enkash-yadvendra-tyagi-role,founder,enkash-yadvendra-tyagi,role,https://www.enkash.com/about-us,Co-Founder,2026-12-07,recorded
+ev-founder-zoho-tony-thomas-name,founder,zoho-tony-thomas,name,https://www.zoho.com/aboutus.html,Tony Thomas,2026-12-07,recorded
+ev-founder-zoho-tony-thomas-role,founder,zoho-tony-thomas,role,https://www.zoho.com/aboutus.html,Co-founder,2026-12-07,recorded
+ev-founder-coverfox-sanjib-jha-name,founder,coverfox-sanjib-jha,name,https://www.coverfox.com/about,Sanjib Jha,2026-12-07,recorded
+ev-founder-coverfox-sanjib-jha-role,founder,coverfox-sanjib-jha,role,https://www.coverfox.com/about,Founder and Managing Director,2026-12-07,recorded
+ev-founder-coverfox-piyush-ranjan-name,founder,coverfox-piyush-ranjan,name,https://www.coverfox.com/about,Piyush Ranjan,2026-12-07,recorded
+ev-founder-coverfox-piyush-ranjan-role,founder,coverfox-piyush-ranjan,role,https://www.coverfox.com/about,"Co-Founder, Executive Director, CTO",2026-12-07,recorded

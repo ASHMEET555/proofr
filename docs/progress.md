@@ -24,13 +24,13 @@
 
 ## Phase 2 — Dataset
 
-- Researched: Official about, leadership, and team pages. Reads were on 7 December 2026.
-- Implemented: Replaced the fixture in `data/` with 15 companies and 34 named people. Each kept fact has a source URL.
+- Researched: Official about, leadership, team, and contact pages, read on 7 December 2026 with Exa page reads and direct fetches. Company directories and news were not used as facts.
+- Implemented: Replaced the fixture in `data/` with 24 companies and 51 named people. Two published role inboxes were stored and checked for MX.
 - Files: `data/startups.csv`, `data/founders.csv`, `data/sources.csv`, `data/quality_report.json`, `data/QUALITY.md`, `scripts/write_phase2_dataset.py`, `research/founder_email_methodology.md`, `README.md`.
-- Tests: `npm test` still 16 passed. `npm run db:reset` loaded 15 startups, 34 founders, and 114 evidence rows.
-- Results: `npm run data:report` shows 0 confirmed emails, 34 unknown contacts, and 100% required-evidence coverage. The sample is under the 30-company floor.
-- Problems: Razorpay's about page gives a Bengaluru headquarters and does not name the founders, so Razorpay is not in the sample. Groww, CRED, Khatabook, ToolJet, Orange Health, Porter, and BharatPe also loaded without a founder name. BrowserStack names two founders, and the India lines on that page are an award and a report, not an office.
-- Decisions: Titles are copied from the page. Setu's three people stay CRO, CPO, and CTO.
-- Next: Add companies only when a page names a person and states an India office or headquarters.
+- Tests: `npm test` 16 passed. `npm run lint` passed. `npm run build` passed. `npm run db:reset` loaded 24 startups, 51 founders, and 177 evidence rows. Profile and outreach were empty before the reset.
+- Results: Quality report shows 2 publicly confirmed role emails, 0 personal emails, 0 inferred emails, 49 unknown contacts, 0 hiring notes, and 100% required-evidence coverage. The database names are ACKO, Chargebee, CleverTap, Coverfox, Decentro, EnKash, FYERS, Gupshup, Hasura, Innovaccer, Masai, PhonePe, Postman, Practo, Sarvam AI, Scaler, Setu, Skyroot, Unacademy, Upstox, Whatfix, Yellow.ai, Zerodha, and Zoho.
+- Problems: The sample is 24, under the 30-company floor. Razorpay, Groww, CRED, Paytm, Policybazaar, Khatabook, ToolJet, Orange Health, Porter, and BharatPe loaded without a named founder. BrowserStack names founders and does not state an India office. Meesho, Shiprocket, Ather, Hevo, Darwinbox, and MoEngage did not return a usable page.
+- Decisions: A missing name or a missing India office meant the company was skipped. Setu's people keep the CRO, CPO, and CTO titles from the team page. MX existence was not treated as proof a mailbox works.
+- Next: Phase 3 can start on this sample. More companies can be added only from pages that name a person and an India office.
 
 Versions recorded at the end of this session: Node 24.22.1, Next.js 16.5.0, React 19.3.1, TypeScript 5.9.3.

@@ -2,22 +2,23 @@
 
 Access date: 6 December 2026. This is the method. It is not a count of the Indian sample. That sample does not exist yet.
 
-Sample outcome, counted by `npm run data:report` on 7 December 2026 from the sourced CSV, not by hand:
+Sample outcome, counted by `npm run data:report` on 7 December 2026:
 
-- Startups: 15
-- Founders: 34
-- Websites: 15
-- Evidence rows: 114
-- Publicly confirmed emails: 0
-- Domain-valid emails: 0
-- Inferred emails: 0
-- Unknown contacts: 34
-- Email type `none`: 34
-- Startups and founders with the required evidence: 100%
+- Startups: 24
+- Founders: 51
+- Websites: 24
+- Evidence rows: 177
+- Publicly confirmed contacts: 2
+- Role-based contacts: 2
+- Personal contacts: 0
+- Inferred contacts: 0
+- Unknown contacts: 49
+- Invalid or unverified contacts: 0
+- Founders with a public contact: 2 of 51, about 3.9%
 
-The zero is the result of reading the company pages. Those pages named people and roles. They did not print a personal founder address. Role inboxes that appeared on a page, such as a general `info@` or `support@`, were not stored on a person's row.
+MX checks on 7 December 2026: `upstox.com` and `unacademy.com` both returned Google MX records. Both rows stay `publicly_confirmed` with detail `mx_present_not_a_deliverability_proof`.
 
-The sample is smaller than the 30-company floor. Razorpay, Groww, CRED, Khatabook, ToolJet, Orange Health, Porter, and BharatPe were opened and did not name a founder on the page that loaded. Several other about URLs returned 404 or blocked the fetch. Those companies were left out instead of filled from memory.
+The two addresses are `support@upstox.com` and `press@unacademy.com`, printed on the company pages. They are role inboxes, not personal founder mail.
 
 ## Where an address can come from
 

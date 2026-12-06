@@ -1,20 +1,27 @@
 # Data quality
 
-Collected 7 December 2026. Counts come from `npm run data:report` after `npm run db:reset`.
+Collection date: 7 December 2026.
 
-- 15 startups
-- 34 founders
-- 15 websites
-- 114 evidence rows
-- 0 publicly confirmed, domain-valid, or inferred emails
-- 34 founders with confidence `unknown` and email type `none`
-- 100% of startups have website and description evidence
-- 100% of founders have name and role evidence
+Numbers below are copied from `data/quality_report.json`, produced by `npm run data:report` after `npm run db:reset`.
 
-Every company row was kept only after an official about, leadership, or team page was read. The source URL is on the row. Founder names and roles are the titles on that page. Setu's three people are listed as CRO, CPO, and CTO. The team page does not call them founders, so the role column does not say founder.
+- Startups: 24
+- Founders: 51
+- Official websites verified: 24
+- Evidence rows: 177
+- Publicly confirmed emails: 2
+- Role-based emails: 2
+- Personal emails: 0
+- Inferred addresses: 0
+- Unknown addresses: 49
+- Invalid addresses: 0
+- Unverified addresses: 0
+- Companies with a hiring note: 0
+- Required evidence coverage: 100% of startups and 100% of founders
 
-No personal founder email was printed on the pages that were kept. A company inbox was not copied onto a person's row.
+The two public addresses are role inboxes printed on the company page: `support@upstox.com` and `press@unacademy.com`. Both domains returned MX records. That detail is `mx_present_not_a_deliverability_proof`. It does not mean the mailbox exists.
 
-Pages that loaded but did not name a founder were skipped. That includes Razorpay, Groww, CRED, Khatabook, ToolJet, Orange Health, Porter, and BharatPe. BrowserStack names Ritesh Arora and Nakul Aggarwal on its company page, and the India mentions on that page are an award and a report, not an office, so it was left out. Observe.ai names founders and does not state an India office, so it was left out. Several URLs 404'd, including Hevo, Zenoti, Niramai's team page, and Darwinbox.
+No personal founder address was printed on the pages that were kept. No address was inferred.
 
-The test fixture under `tests/fixtures/` is still the fictional Nila Labs sample. It is not loaded by `npm run db:reset`.
+The sample is under the 30-company floor. A company was added only when its own site named a person and a role and supported an India office, headquarters, or an explicit India base. Razorpay's about page gives a Bengaluru headquarters and says the company was founded by IIT Roorkee alumni, without naming them. Groww, CRED, Khatabook, ToolJet, Orange Health, Porter, BharatPe, Paytm, Policybazaar, and several others loaded and did not name a founder. BrowserStack names Ritesh Arora and Nakul Aggarwal, and the India lines on that page are an award and an IIT Bombay gift, not an office. Meesho, Shiprocket, Ather, Zenoti's leadership title, Hevo, Darwinbox, and MoEngage did not return a usable page. Those companies were left out.
+
+The test fixture under `tests/fixtures/` is still the fictional Nila Labs sample. `npm test` uses that fixture. `npm run db:reset` loads `data/`.

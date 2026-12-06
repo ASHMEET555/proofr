@@ -2,7 +2,7 @@
 
 A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0 and Phase 1 are in place: the Next.js app boots, SQLite is connected, and CSV files can be validated and loaded. Profile upload, discovery, and email drafts are later phases.
 
-The files in `data/` are a sourced sample of 15 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
+The files in `data/` are a sourced sample of 24 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
 
 ## Requirements
 
