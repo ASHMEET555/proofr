@@ -103,11 +103,13 @@ Database pages set `export const dynamic = "force-dynamic"`. The home page also 
 
 **Matching.** The scorer reads the profile and each startup. Weights are skill 0.30, industry 0.20, token overlap 0.15, goal 0.15, location 0.10, hiring 0.10. Missing input scores that factor 0. The UI shows only factors that fired, quoting the overlapping strings.
 
-**Email.** An overlap template or a conservative template fills slots from stored facts. The description excerpt is a prefix of the stored description. The body does not contain an email address.
+**Email.** `src/lib/email/render.ts` generates overlap or conservative drafts with `assertGrounded`.
 
-**Outreach.** Status moves through draft, ready, approved, test_sent, and the manual pipeline statuses. `test_sent` is set only by the send route.
+**Outreach tracker.** `/outreach` lists joined `outreach`, `founders`, and `startups` rows with search and status filters. Status transitions are validated in `src/lib/outreach/status.ts`. `PATCH /api/outreach/[id]` rejects direct `test_sent` assignment.
 
-**Send safety.** `resolveRecipient` blocks any address that is not exactly `ALLOWED_TEST_EMAIL`. Simulation, the default, writes `test_sent` and opens no socket. SMTP may deliver only to that allowlist.
+**Send guard.** `src/lib/outreach/guard.ts` resolves simulation vs SMTP test delivery. Posted `requestedTo` must match `ALLOWED_TEST_EMAIL` when provided; founder addresses are always blocked. `ALLOWED_TEST_EMAIL` cannot match any stored founder `email` before SMTP send.
+
+**Send flow.** `POST /api/outreach/[id]/send` allows only `approved` drafts. Simulation sets `test_sent` with no transport. SMTP uses nodemailer with injectable transport in tests and always sends to the allowlisted inbox only.
 
 ## What is running today
 

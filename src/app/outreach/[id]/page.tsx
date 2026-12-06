@@ -7,6 +7,7 @@ import { getFounderBundle } from "@/lib/founders/repository";
 import { startupRowFromRecord } from "@/lib/matching/startup-row";
 import { scoreStartupDetailed } from "@/lib/matching/score";
 import { getUserProfile } from "@/lib/profile/repository";
+import { outreachMode } from "@/lib/config";
 import { getOutreachById } from "@/lib/outreach/repository";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,7 @@ export default async function OutreachPage({ params }: Props) {
   const { id } = await params;
   const record = getOutreachById(id);
   if (!record) notFound();
+  const mode = outreachMode();
 
   const bundle = getFounderBundle(record.founderId);
   if (!bundle) notFound();
@@ -51,6 +53,7 @@ export default async function OutreachPage({ params }: Props) {
             matchScore={match.score}
             chips={match.chips.map((chip) => ({ label: chip.label, detail: chip.detail }))}
             factLabels={factLabels}
+            outreachMode={mode}
           />
         </CardContent>
       </Card>

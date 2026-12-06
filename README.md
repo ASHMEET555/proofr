@@ -1,6 +1,6 @@
 # Aagaz
 
-A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–5 are in place: directory load, profile, discovery, founder profiles, and grounded email drafts (no sending). Outreach send guard and polish are later phases.
+A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–6 are in place: profile through outreach tracker with simulation-first send guard. `OUTREACH_MODE=simulation` is the default; SMTP is optional and only delivers to `ALLOWED_TEST_EMAIL`. Polish and submission pack are later phases.
 
 The files in `data/` are a sourced sample of 24 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
 
@@ -32,7 +32,7 @@ Open http://localhost:3000. The home page runs `SELECT 1` and reports whether fo
 - `npm run data:report` writes `data/quality_report.json` from the database.
 - `npm run matching:examples` prints two scorer examples for `docs/matching_methodology.md`.
 
-Routes: `/profile` (upload or load sample CV), `/discover` (ranked startups).
+Routes: `/profile`, `/discover`, `/founders/[id]`, `/outreach`, `/outreach/[id]`.
 
 Tests use temporary databases. They do not reset `data/aagaz.db`.
 

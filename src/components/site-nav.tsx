@@ -4,6 +4,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/profile", label: "Profile" },
   { href: "/discover", label: "Discover" },
+  { href: "/outreach", label: "Outreach" },
 ];
 
 export function SiteNav() {

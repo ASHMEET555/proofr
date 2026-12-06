@@ -81,6 +81,12 @@ describe("outreach persistence", () => {
     expect(() => createOrRegenerateOutreach("missing-founder", 0)).toThrow(/Founder not found/);
   });
 
+  it("rejects invalid status transitions", () => {
+    useTempDb();
+    const { record } = createOrRegenerateOutreach("postman-abhinav-asthana", 0);
+    expect(() => patchOutreach(record.id, { status: "approved" })).toThrow(/Invalid status transition/);
+  });
+
   it("rejects unsupported status transitions", () => {
     useTempDb();
     const { record } = createOrRegenerateOutreach("postman-abhinav-asthana", 0);

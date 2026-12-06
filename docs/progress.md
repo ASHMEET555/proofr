@@ -39,7 +39,18 @@ Weighted scorer, `/discover` filters, founder links, `npm run matching:examples`
 - Results: End-to-end path Discover → founder → draft → edit/save/regenerate/mark ready works locally. No send route. Phase 0–1 gates still pass on temp DB in Vitest.
 - Problems: Phase 2 still 24 startups (below 30). No committed PDF fixture for Ananya. Dataset has 0 hiring notes so hiring overlap is untested on real rows.
 - Decisions: One outreach row per founder (upsert). Manual edits skip re-grounding. `test_sent` blocked on PATCH. Match scoring reused via `scoreStartupDetailed`.
-- Next: Phase 6 send guard and simulation; Phase 7 polish and Playwright.
+- Next: Phase 7 polish and Playwright.
+
+## Phase 6 — Outreach tracker and send guard
+
+- Researched: Assignment send-safety rules and existing outreach schema only.
+- Implemented: `/outreach` tracker, status transitions, `src/lib/outreach/guard.ts`, `send.ts`, `POST /api/outreach/[id]/send`, editor approve/simulate send, notes and follow-up persistence, nodemailer optional SMTP with injected transport in tests.
+- Files: `src/app/outreach/page.tsx`, `src/app/api/outreach/[id]/send/route.ts`, `src/components/outreach-tracker.tsx`, `tests/unit/outreach-guard.test.ts`, `tests/unit/outreach-send.test.ts`.
+- Tests: `npm test` 43 passed after Phase 6. Guard and send integration tests use temp SQLite DBs.
+- Results: Simulation default updates `test_sent` without transport. Founder `requestedTo` returns forbidden and keeps status. SMTP success/failure paths tested with fake transport.
+- Problems: Phase 2 still 24 startups. Playwright browsers not installed for browser e2e.
+- Decisions: `test_sent` only via send route. Approve requires `ready` first. One outreach row per founder unchanged.
+- Next: Phase 7 dashboard polish and e2e documentation.
 
 ## Phase 2 — Dataset
 

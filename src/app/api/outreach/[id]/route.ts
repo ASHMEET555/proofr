@@ -32,6 +32,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     if (message === "Outreach draft not found.") {
       return Response.json({ error: message }, { status: 404 });
     }
+    if (message.includes("Invalid status transition")) {
+      return Response.json({ error: message }, { status: 400 });
+    }
     return Response.json({ error: message }, { status: 400 });
   }
 }

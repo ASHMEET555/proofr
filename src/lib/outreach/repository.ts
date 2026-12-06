@@ -4,6 +4,7 @@ import { getDb, withTransaction } from "../db/connection";
 import { renderEmail } from "../email/render";
 import { getFounderBundle } from "../founders/repository";
 import { getUserProfile } from "../profile/repository";
+import { assertTransition, PATCHABLE_STATUSES, type OutreachStatus } from "./status";
 
 export type OutreachRecord = {
   id: string;
@@ -20,15 +21,12 @@ export type OutreachRecord = {
   updatedAt: string;
 };
 
-const ALLOWED_STATUS = new Set([
-  "draft",
-  "ready",
-  "approved",
-  "contacted_manual",
-  "follow_up_planned",
-  "replied_manual",
-  "archived",
-]);
+export type OutreachListItem = OutreachRecord & {
+  founderName: string;
+  companyName: string;
+};
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function mapRow(row: Record<string, SqlValue>): OutreachRecord {
   let factIds: string[] = [];
@@ -58,6 +56,42 @@ export function getOutreachById(id: string): OutreachRecord | null {
     | Record<string, SqlValue>
     | undefined;
   return row ? mapRow(row) : null;
+}
+
+export function markOutreachTestSent(id: string): OutreachRecord {
+  const existing = getOutreachById(id);
+  if (!existing) throw new Error("Outreach draft not found.");
+  const now = new Date().toISOString();
+  getDb()
+    .prepare(`UPDATE outreach SET status = 'test_sent', updated_at = ? WHERE id = ?`)
+    .run(now, id);
+  return getOutreachById(id)!;
+}
+
+export function listOutreach(filters: { q?: string; status?: string } = {}): OutreachListItem[] {
+  const rows = getDb()
+    .prepare(
+      `SELECT o.*, f.name AS founder_name, s.name AS company_name
+       FROM outreach o
+       INNER JOIN founders f ON f.id = o.founder_id
+       INNER JOIN startups s ON s.id = f.startup_id
+       ORDER BY o.updated_at DESC`,
+    )
+    .all() as Array<Record<string, SqlValue>>;
+  const q = filters.q?.trim().toLowerCase();
+  const status = filters.status?.trim();
+  return rows
+    .map((row) => ({
+      ...mapRow(row),
+      founderName: String(row.founder_name),
+      companyName: String(row.company_name),
+    }))
+    .filter((row) => {
+      if (status && row.status !== status) return false;
+      if (!q) return true;
+      const hay = `${row.founderName} ${row.companyName} ${row.subject}`.toLowerCase();
+      return hay.includes(q);
+    });
 }
 
 export function getOutreachByFounderId(founderId: string): OutreachRecord | null {
@@ -141,8 +175,14 @@ export function patchOutreach(id: string, patch: OutreachPatch): OutreachRecord 
   if (patch.status === "test_sent") {
     throw new Error("test_sent can only be set by the send route.");
   }
-  if (patch.status && !ALLOWED_STATUS.has(patch.status)) {
-    throw new Error(`Unsupported status: ${patch.status}`);
+  if (patch.status) {
+    if (!PATCHABLE_STATUSES.has(patch.status as OutreachStatus)) {
+      throw new Error(`Unsupported status: ${patch.status}`);
+    }
+    assertTransition(existing.status, patch.status);
+  }
+  if (patch.followUpOn !== undefined && patch.followUpOn !== null && !DATE_RE.test(patch.followUpOn)) {
+    throw new Error("followUpOn must use YYYY-MM-DD.");
   }
 
   const subject = patch.subject ?? existing.subject;
