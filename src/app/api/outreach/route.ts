@@ -1,10 +1,15 @@
 import { createOrRegenerateOutreach } from "@/lib/outreach/repository";
+import { applySnapshot } from "@/lib/profile/cookie";
+import type { ProfileSnapshot } from "@/lib/profile/snapshot";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    if (body.profile && typeof body.profile === "object") {
+      applySnapshot(body.profile as ProfileSnapshot);
+    }
     const founderId = typeof body.founderId === "string" ? body.founderId.trim() : "";
     if (!founderId) {
       return Response.json({ error: "founderId is required." }, { status: 400 });

@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import type { OutreachRecord } from "@/lib/outreach/repository";
+import { persistOutreachRecord } from "@/lib/outreach/storage";
 import { statusLabel, testSentLabel } from "@/lib/outreach/status";
 
 type Props = {
@@ -60,6 +61,7 @@ export function OutreachEditor({
       return null;
     }
     setStatus(data.record.status);
+    persistOutreachRecord(data.record);
     toast.success(success);
     return data.record;
   }
@@ -117,6 +119,7 @@ export function OutreachEditor({
 
   async function sendTest() {
     setBusy(true);
+    persistOutreachRecord({ ...record, subject, body, notes: notes || null, followUpOn: followUpOn || null, status });
     const res = await fetch(`/api/outreach/${record.id}/send`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -138,6 +141,7 @@ export function OutreachEditor({
       return;
     }
     setStatus(data.record.status);
+    persistOutreachRecord(data.record);
     toast.success(data.message ?? "Send completed.");
   }
 

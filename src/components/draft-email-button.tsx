@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { persistOutreachRecord } from "@/lib/outreach/storage";
+import type { OutreachRecord } from "@/lib/outreach/repository";
+import { PROFILE_STORAGE_KEY } from "@/lib/profile/snapshot";
 
 type Props = {
   founderId: string;
@@ -18,6 +21,14 @@ export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
     setBusy(true);
     setError(null);
     try {
+      const profileRaw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (profileRaw) {
+        await fetch("/api/profile/hydrate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: profileRaw,
+        });
+      }
       if (existingOutreachId) {
         router.push(`/outreach/${existingOutreachId}`);
         return;
@@ -25,10 +36,25 @@ export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
       const res = await fetch("/api/outreach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ founderId, variant: 0 }),
+        body: JSON.stringify({
+          founderId,
+          variant: 0,
+          profile: profileRaw ? JSON.parse(profileRaw) : undefined,
+        }),
       });
-      const data = (await res.json()) as { id?: string; error?: string };
+      const data = (await res.json()) as { id?: string; record?: OutreachRecord; error?: string };
       if (!res.ok) throw new Error(data.error ?? "Draft failed.");
+      if (data.record) {
+        persistOutreachRecord(data.record);
+        await fetch("/api/outreach/hydrate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            profile: profileRaw ? JSON.parse(profileRaw) : null,
+            records: [data.record],
+          }),
+        });
+      }
       router.push(`/outreach/${data.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Draft failed.");

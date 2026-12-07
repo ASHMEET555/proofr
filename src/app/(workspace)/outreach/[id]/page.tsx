@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
+import { OutreachHydrate } from "@/components/outreach-hydrate";
 import { OutreachEditor } from "@/components/outreach-editor";
 import { getFounderBundle } from "@/lib/founders/repository";
 import { startupRowFromRecord } from "@/lib/matching/startup-row";
@@ -15,7 +16,7 @@ export default async function OutreachPage({ params }: Props) {
   await connection();
   const { id } = await params;
   const record = getOutreachById(id);
-  if (!record) notFound();
+  if (!record) return <OutreachHydrate id={id} />;
   const bundle = getFounderBundle(record.founderId);
   if (!bundle) notFound();
   const profile = getUserProfile();

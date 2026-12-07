@@ -51,6 +51,44 @@ function mapRow(row: Record<string, SqlValue>): OutreachRecord {
   };
 }
 
+export function upsertOutreachRecord(record: OutreachRecord): OutreachRecord {
+  const templateId = record.templateId === "overlap" || record.templateId === "conservative"
+    ? record.templateId
+    : "conservative";
+  const db = getDb();
+  db.prepare(
+    `INSERT INTO outreach (
+      id, founder_id, subject, body, fact_ids_json, template_id, variant,
+      status, notes, follow_up_on, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      founder_id = excluded.founder_id,
+      subject = excluded.subject,
+      body = excluded.body,
+      fact_ids_json = excluded.fact_ids_json,
+      template_id = excluded.template_id,
+      variant = excluded.variant,
+      status = excluded.status,
+      notes = excluded.notes,
+      follow_up_on = excluded.follow_up_on,
+      updated_at = excluded.updated_at`,
+  ).run(
+    record.id,
+    record.founderId,
+    record.subject,
+    record.body,
+    JSON.stringify(record.factIds ?? []),
+    templateId,
+    Number.isFinite(record.variant) ? record.variant : 0,
+    record.status || "draft",
+    record.notes,
+    record.followUpOn,
+    record.createdAt || new Date().toISOString(),
+    record.updatedAt || new Date().toISOString(),
+  );
+  return getOutreachById(record.id)!;
+}
+
 export function getOutreachById(id: string): OutreachRecord | null {
   const row = getDb().prepare("SELECT * FROM outreach WHERE id = ?").get(id) as
     | Record<string, SqlValue>
