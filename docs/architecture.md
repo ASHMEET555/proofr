@@ -1,116 +1,296 @@
 # Architecture
 
-Aagaz is one Next.js application. The browser talks to React server components. Domain rules live in `src/lib` as TypeScript functions. SQLite is a file on the same machine. There is no separate API process, no account system, and no paid model.
+Aagaz is a **single Next.js 16 App Router process**. The browser renders React Server Components and a few client editors. Mutations go through Route Handlers (`src/app/api`). Domain rules live in `src/lib`. Persistence is **`node:sqlite` `DatabaseSync`** on disk. There is no separate API service, no multi-user auth, and no LLM in the ranking or email path.
+
+## Why App Router
+
+The product is one operator, a handful of screens, and a file database. Server Components can call `getDb()` after `connection()` without a REST hop. Route Handlers exist only where the UI posts files, JSON, or send actions. A Python sidecar or Prisma/Postgres would add install cost without changing the assignment demo.
+
+## What runs where
+
+| Layer | Runs | Examples |
+| --- | --- | --- |
+| Pages | Server (RSC) unless marked `"use client"` | dashboard, discover, founder, data-quality |
+| Editors / hydrate | Client | profile form, outreach editor, tracker merge |
+| Route Handlers | Node `runtime = "nodejs"` | `/api/profile/*`, `/api/outreach/*` |
+| Domain | Server-only modules | matching, ingest, email, guard |
+| SQLite | Same Node process | `src/lib/db/connection.ts` |
+
+Data reaches RSC via repositories (`getUserProfile`, `rankStartups`, `getFounderBundle`, `listOutreach`). Client pages POST JSON or `FormData`, then re-read.
+
+Validation: CSV ingest (`src/lib/ingest/validate.ts`), industry allowlist on profile PUT, outreach status machine, send guard, `assertGrounded` on generated bodies.
+
+Database access is encapsulated: pages and APIs do not open `DatabaseSync` themselves; they call `getDb()` through repositories. Foreign keys: `PRAGMA foreign_keys = ON` in `openDatabase`. Seed upserts startups/founders/evidence and **does not wipe** `profile`, `profile_facts`, or `outreach` (`npm run db:seed`). `npm run db:reset` deletes the file and reseeds.
+
+On Vercel, `VERCEL=1` forces `/tmp/aagaz.db` and auto-seeds from traced CSVs. Fluid lambdas do not share that file; the UI hydrates a compact snapshot from cookies/`localStorage`. See [deployment.md](deployment.md).
+
+---
+
+## High-level system
+
+```mermaid
+flowchart TB
+  subgraph browser [Browser]
+    Pages[App Router pages]
+    Client[Client editors and hydrate]
+  end
+  subgraph next [Next.js]
+    RSC[Server Components]
+    API[Route Handlers]
+  end
+  subgraph domain [src/lib]
+    Ingest[ingest CSV validate seed]
+    Profile[profile extract structure]
+    Match[matching score and rank]
+    Email[email templates grounding]
+    Outreach[outreach status send]
+    Founders[founders repository]
+  end
+  subgraph store [Persistence]
+    SQLite[(SQLite aagaz.db)]
+    CSV[data startups founders sources.csv]
+  end
+  Pages --> RSC
+  Client --> API
+  RSC --> Match
+  RSC --> Founders
+  RSC --> Profile
+  API --> Profile
+  API --> Email
+  API --> Outreach
+  CSV --> Ingest --> SQLite
+  Profile --> SQLite
+  Match --> SQLite
+  Founders --> SQLite
+  Email --> SQLite
+  Outreach --> SQLite
+```
+
+---
+
+## Data ingestion and lifecycle
+
+Shipped companies come from **committed CSVs**, not a live scraper filling the directory.
 
 ```mermaid
 flowchart LR
-  subgraph ui [Next.js UI]
-    Profile[Profile and CV]
-    Discover[Discovery]
-    Founder[Founder profile]
-    Editor[Email editor]
-    Tracker[Outreach tracker]
+  subgraph implemented [Implemented]
+    CSV[data/startups.csv founders.csv sources.csv]
+    Val[validate and dedupe]
+    Seed[db:seed upsert]
+    SU[startups]
+    FO[founders]
+    EV[evidence]
+    PF[profile plus facts]
+    Rank[rankStartups]
+    Rec[Discover recommendations]
   end
-  subgraph core [src/lib]
-    CV[CV parser]
-    Rank[Weighted scorer]
-    Mail[Fact templates]
-    Guard[Send guard]
+  subgraph notLive [Not a live fill]
+    YC[YC and Antler HTML adapters]
   end
-  DB[(node:sqlite file)]
-  Profile --> CV --> DB
-  DB --> Rank --> Discover
-  Discover --> Founder --> Mail --> Editor
-  Editor --> Guard --> Tracker
-  Tracker --> DB
+  CSV --> Val --> Seed
+  Seed --> SU
+  Seed --> FO
+  Seed --> EV
+  PF --> Rank
+  SU --> Rank
+  Rank --> Rec
+  YC -.->|dry-run discovered 0 companies| CSV
 ```
 
-Phases 0–1 implement the shell, database, and directory loader. Phases 3–5 implement profile upload, weighted discovery, founder profiles, and grounded email drafts. Send guard and outreach sending are Phase 6.
+Adapters in `src/lib/ingest/scrape/` respect robots, fetch HTML, and persist only if a dry-run finds named companies. A public-HTML run did **not** add rows. Treat that path as research code, not the production dataset.
 
-## Stack
+---
 
-- Next.js 16.5.0 App Router, React 19.3.1, TypeScript
-- Tailwind CSS 4 and shadcn/ui (`base-nova`, the current CLI default)
-- `node:sqlite` `DatabaseSync` on Node.js 24.22.1
-- `csv-parse` for CSV
-- Vitest for unit tests
+## Matching architecture
 
-## Why this shape
-
-Next.js is enough because the product is one local user and a handful of screens. Server components can read SQLite directly. A second Python API would add a process to install without helping the demo.
-
-`node:sqlite` ships with Node 24, so the app does not compile a native addon. `better-sqlite3` needs that compile on Windows. PostgreSQL adds a server this sample does not need. Drizzle's documented `node:sqlite` setup currently installs `drizzle-orm@rc`. The stable package was not adopted. SQL lives in `src/lib/db/schema.sql`.
-
-Templates and a weighted score are preferred to a local LLM. Ollama is not installed. A template can only insert stored facts, which is the property the assignment asks for. That code arrives in later phases.
-
-PyMuPDF is AGPL, so it is not a dependency. PDF text will use `unpdf` when the profile phase is built.
-
-## Layout
-
-```text
-src/app/                 routes
-src/components/ui/       shadcn components
-src/lib/db/              connection, schema, seed, report
-src/lib/ingest/          csv, normalize, dedupe, validate
-data/                    fixture CSV and the gitignored database
-research/                source notes
-docs/                    architecture, plan, progress
-tests/unit/              Vitest
-tests/fixtures/          valid and invalid CSV cases
-scripts/                 db:seed, db:reset, data:report
+```mermaid
+flowchart TB
+  P[getUserProfile]
+  S[startup rows from SQLite]
+  P --> SK[skill Jaccard vs description tags industry]
+  P --> IN[industry exact match]
+  P --> TK[token Jaccard CV plus facts]
+  P --> GO[goals plus experience facts]
+  P --> LO[location substring on HQ or description]
+  S --> HI[hiring 1 if hiring_note else 0]
+  SK --> W[weighted sum MATCH_WEIGHTS]
+  IN --> W
+  TK --> W
+  GO --> W
+  LO --> W
+  HI --> W
+  W --> R[toFixed 4 then sort score desc name]
+  R --> C[chips from overlapping strings]
 ```
 
-`getDb()` is exported from `src/lib/db/index.ts`, which imports `server-only`. Scripts import `src/lib/db/connection.ts` instead, because the `server-only` package throws outside Next's server runtime. Client components must not import either module.
+Entry points: `scoreStartupDetailed` / `scoreStartup` in `src/lib/matching/score.ts`, `rankStartups` in `src/lib/matching/rank.ts`. Weights: `src/lib/matching/weights.ts`.
 
-The connection is cached on `globalThis` so a dev reload does not open a second handle. Every connection runs `PRAGMA foreign_keys = ON`. `evidence.entity_id` is polymorphic, so it has no foreign key. Seed validation checks that each evidence row points at a startup or founder that exists in the same CSV load.
+---
 
-## Tables
+## Outreach security
 
-- `startups` — company facts, domain unique, industry check, hiring note and hiring URL both set or both null
-- `founders` — person facts, foreign key to `startups`
-- `evidence` — source URL and fact for a field
-- `profile` — the one local user
-- `profile_facts` — CV and manual facts
-- `outreach` — a draft and its status, foreign key to `founders`
+Founder inboxes in SQLite are **never** the SMTP destination.
 
-Text ids. Unknowns are NULL. Tag lists and preference lists are JSON text. Dates are `YYYY-MM-DD`.
+```mermaid
+flowchart LR
+  Sel[Founder selected] --> Gen[renderEmail overlap or conservative]
+  Gen --> Gr[assertGrounded strip emails deny phrases]
+  Gr --> Ed[User edits subject body]
+  Ed --> Ready[status ready]
+  Ready --> Ap[status approved]
+  Ap --> Send[POST /api/outreach/id/send]
+  Send --> Res[resolveRecipient]
+  Res -->|OUTREACH_MODE simulation| Sim[mark test_sent no SMTP]
+  Res -->|requestedTo not allowlist| Block[403]
+  Res -->|smtp plus allowlist not in founders| Smtp[Nodemailer to ALLOWED_TEST_EMAIL]
+```
 
-## Routes
+PATCH cannot set `test_sent`. Send requires `approved`. Empty `requestedTo` in simulation still succeeds and does not deliver mail.
 
-Planned screens:
+---
 
-- `/` workspace home, implemented
-- `/profile`
-- `/discover`
-- `/founders/[id]`
-- `/outreach`
-- `/outreach/[id]`
-- `/data-quality`
+## Database ER diagram
 
-Planned mutations, not implemented:
+Source: `src/lib/db/schema.sql`. Only tables that exist are shown.
 
-- `POST /api/profile/cv`
-- `PUT /api/profile`
-- `POST /api/outreach`
-- `PATCH /api/outreach/[id]`
-- `POST /api/outreach/[id]/send`
+```mermaid
+erDiagram
+  startups ||--o{ founders : employs
+  startups ||--o{ evidence : "entity startup"
+  founders ||--o{ evidence : "entity founder"
+  founders ||--o{ outreach : drafts
+  startups ||--o{ company_sources : listed
+  founders ||--o| founder_verification : verifies
+  ingestion_sources ||--o{ ingestion_runs : runs
+  profile ||--o{ profile_facts : "logical one profile"
 
-Database pages set `export const dynamic = "force-dynamic"`. The home page also awaits `connection()` from `next/server` before it reads SQLite, which is the current Next.js way to keep a synchronous driver off the prerender path.
+  startups {
+    text id PK
+    text name
+    text website
+    text domain UK
+    text industry
+    text description
+    text hq_city
+    text hq_region
+    int founded_year
+    text hiring_note
+    text hiring_source_url
+    text tags_json
+    text source_url
+    text last_verified
+  }
 
-## Data flow
+  founders {
+    text id PK
+    text startup_id FK
+    text name
+    text role
+    text email
+    text email_type
+    text confidence
+    text verification_status
+    text contact_source_url
+  }
 
-**CV to profile.** A PDF or DOCX becomes text. A section parser writes education, experience, skills, and projects as `profile_facts` with source `cv`. The user can edit those rows. Empty parse results stay empty.
+  evidence {
+    text id PK
+    text entity_type
+    text entity_id
+    text field
+    text url
+    text fact
+    text collected_on
+    text confidence
+  }
 
-**Matching.** The scorer reads the profile and each startup. Weights are skill 0.30, industry 0.20, token overlap 0.15, goal 0.15, location 0.10, hiring 0.10. Missing input scores that factor 0. The UI shows only factors that fired, quoting the overlapping strings.
+  profile {
+    text id PK
+    text full_name
+    text headline
+    text cv_text
+    text skills_json
+    text goals_json
+    text industries_json
+    text locations_json
+  }
 
-**Email.** `src/lib/email/render.ts` generates overlap or conservative drafts with `assertGrounded`.
+  profile_facts {
+    text id PK
+    text kind
+    text text
+    text source
+    int sort_order
+  }
 
-**Outreach tracker.** `/outreach` lists joined `outreach`, `founders`, and `startups` rows with search and status filters. Status transitions are validated in `src/lib/outreach/status.ts`. `PATCH /api/outreach/[id]` rejects direct `test_sent` assignment.
+  outreach {
+    text id PK
+    text founder_id FK
+    text subject
+    text body
+    text fact_ids_json
+    text template_id
+    int variant
+    text status
+    text notes
+    text follow_up_on
+  }
 
-**Send guard.** `src/lib/outreach/guard.ts` resolves simulation vs SMTP test delivery. Posted `requestedTo` must match `ALLOWED_TEST_EMAIL` when provided; founder addresses are always blocked. `ALLOWED_TEST_EMAIL` cannot match any stored founder `email` before SMTP send.
+  ingestion_sources {
+    text id PK
+    text name
+    text kind
+    text base_url
+    text policy_status
+  }
 
-**Send flow.** `POST /api/outreach/[id]/send` allows only `approved` drafts. Simulation sets `test_sent` with no transport. SMTP uses nodemailer with injectable transport in tests and always sends to the allowlisted inbox only.
+  ingestion_runs {
+    text id PK
+    text source_id
+    text status
+    int dry_run
+    text stats_json
+  }
 
-## What is running today
+  founder_verification {
+    text founder_id PK
+    text status
+    int source_count
+  }
 
-`npm run db:seed` validates the three CSV files, then upserts them in one transaction. A validation error is thrown before the transaction starts, so an existing database is left as it was. `npm run db:reset` deletes profile and outreach as well, then loads the CSV again. `npm run db:seed` keeps profile rows and keeps outreach only for founders that are still in the file.
+  company_sources {
+    text startup_id PK
+    text source_id PK
+    text source_url PK
+    text country
+    text batch
+  }
+```
+
+### Entity purposes
+
+| Table | Purpose |
+| --- | --- |
+| `startups` | Company row; industry CHECK list; hiring note only with source URL |
+| `founders` | Named person; email optional; type/confidence labels |
+| `evidence` | Field-level URL + fact for startup or founder |
+| `profile` | Single-user CV-derived preferences (one logical row in practice) |
+| `profile_facts` | Extracted lines (education, skill, …) |
+| `outreach` | Drafts keyed by founder |
+| `ingestion_*` | Source policy and dry-run stats |
+| `founder_verification` | Corroboration status |
+| `company_sources` | Extra listing URLs (YC, etc.) |
+
+`evidence.entity_id` is not a SQL FK (polymorphic `entity_type`). `profile_facts` has no FK to `profile` (single-user desk). Seed preserves user tables; reset does not.
+
+---
+
+## Stack choices
+
+- Next.js 16.5, React 19, TypeScript, Tailwind 4, shadcn/ui
+- `node:sqlite` (Node ≥ 22; developed on 24.22.1)
+- `csv-parse`, `unpdf`, `mammoth`, optional Nodemailer
+- Vitest, Playwright
+
+Rejected: Python sidecar, Prisma, embeddings as the ranker, paid LLMs in the product path, `better-sqlite3` native compile.

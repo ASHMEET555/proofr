@@ -1,5 +1,14 @@
 # Submission files
 
+## Product recording
+
+Use the copies with stable names in the GitHub README:
+
+- [`docs/assets/aagaz-demo.gif`](../assets/aagaz-demo.gif)
+- [`docs/assets/aagaz-demo.mp4`](../assets/aagaz-demo.mp4) (Git LFS; GitHub file view plays the video)
+
+The original CapCut/export filenames in this folder are local working copies. Prefer the `docs/assets/` names when sharing links.
+
 ## `Aagaz_Methodology.docx`
 
 Full methodology with the **nine required headings** (same titles as `docs/methodology.md`).
