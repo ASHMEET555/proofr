@@ -191,7 +191,9 @@ export function OutreachEditor({
           rows={16}
           value={body}
           onChange={(e) => setBody(e.target.value)}
+          className="text-[15px] leading-7"
         />
+        <p className="text-xs text-muted-foreground tabular">{body.length} characters{dirty ? " · Unsaved changes" : " · Saved"} · Last saved status: {statusLabel(status)}</p>
       </div>
       <div className="grid gap-2">
         <Label htmlFor="notes">Notes</Label>

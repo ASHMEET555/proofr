@@ -175,6 +175,35 @@ export function applyCvToProfile(text: string, filename: string): UserProfile {
   return getUserProfile()!;
 }
 
+export const FACT_KINDS = ["education","experience","skill","project","interest","achievement","raw"] as const;
+export function isFactKind(v: unknown): v is ProfileFact["kind"] { return typeof v==="string" && (FACT_KINDS as readonly string[]).includes(v); }
+export function listProfileFacts(): ProfileFact[] { return getUserProfile()?.facts ?? []; }
+export function createProfileFact(input:{kind:unknown;text:unknown}): ProfileFact {
+  if(!isFactKind(input.kind)) throw new Error("Invalid fact kind.");
+  const text = typeof input.text==="string" ? input.text.trim() : "";
+  if(!text) throw new Error("Fact text is required.");
+  if(text.length>2000) throw new Error("Fact text is too long.");
+  const db=getDb(); const id=randomUUID();
+  const max=db.prepare("SELECT COALESCE(MAX(sort_order),-1) AS n FROM profile_facts").get() as Record<string,SqlValue>|undefined;
+  // Ensure local profile row exists so facts belong to it
+  updateUserProfile({});
+  db.prepare("INSERT INTO profile_facts (id,kind,text,source,sort_order) VALUES (?,?,?,'manual',?)").run(id,input.kind,text,numberFrom(max?.n)+1);
+  return listProfileFacts().find(f=>f.id===id)!;
+}
+function numberFrom(v:SqlValue|undefined){ return typeof v==="number"?v:0; }
+export function updateProfileFact(id:string,input:{kind?:unknown;text?:unknown}): ProfileFact|null {
+  const existing=listProfileFacts().find(f=>f.id===id); if(!existing) return null;
+  const kind=input.kind===undefined?existing.kind:input.kind; if(!isFactKind(kind)) throw new Error("Invalid fact kind.");
+  const text=input.text===undefined?existing.text:(typeof input.text==="string"?input.text.trim():"");
+  if(!text) throw new Error("Fact text is required."); if(text.length>2000) throw new Error("Fact text is too long.");
+  // Edited facts become manual provenance: edited text is not verbatim CV extraction
+  getDb().prepare("UPDATE profile_facts SET kind=?, text=?, source='manual' WHERE id=?").run(kind,text,id);
+  return listProfileFacts().find(f=>f.id===id)!;
+}
+export function deleteProfileFact(id:string): boolean {
+  const r=getDb().prepare("DELETE FROM profile_facts WHERE id=?").run(id) as unknown as {changes:number};
+  return Number(r.changes)>0;
+}
 export function profileFromCvText(text: string): UserProfile {
   const parsed = parseCvText(text);
   const inferred = inferListsFromFacts(parsed.facts);

@@ -1,0 +1,207 @@
+
+Abhishek is available for hire
+Hire Abhishek
+Abhishek Sengar
+Verified Expert 
+in Engineering
+
+Full-stack Development Developer
+
+New Delhi, Delhi, India
+
+Toptal member since August 26, 2014
+
+Expertise
+Full-stack
+Web Development
+Code Review
+API
+Back-end Developers
+Front End
+Artificial Intelligence
+AI Automation
+Agentic AI
+LLM
+OpenAI
+AI Agent
+Vibe Coding
+Bio
+Abhishek is a top engineer with a proven track record delivering web and mobile apps that have been used by millions of users, raised funding, listed on the stock market, seen widespread media coverage, and been featured on the App Store and the Play Store. He has built digital products for startups and established companies like Goldman Sachs, Morgan Stanley, Dell, and Convergys. His clients have been incubated at Y Combinator and 500 Startups and featured on Techcrunch, The Next Web, and MTV.
+
+Portfolio
+Coolie
+Node.js, React, TypeScript, Redis, JavaScript, Supabase, OpenRouter, OpenAI API...
+CallGenius (Voice AI Receptionist)
+Python, FastAPI, LangChain, Large Language Models (LLMs), OpenAI, OpenAI SDK...
+Hot Cocoa Software
+Git, Android, iOS, Objective-C, Swift, React Native, Expo, React, Python...
+Experience
+Full-stack Development - 10 years
+React - 8 years
+Node.js - 6 years
+TypeScript - 6 years
+iOS - 6 years
+Python - 6 years
+React Native - 5 years
+Artificial Intelligence (AI) - 4 years
+Work Experience
+Co-founder, CTO
+2025 - 2026
+Coolie
+Built a B2B sales platform for sales and GTM teams to find, research, and contact warm prospects.
+Drove over 100 users to upgrade to paid accounts, with thousands trying the platform, including sales representatives from companies such as Oracle and BrowserStack.
+Wrote a research service that researched every prospect by scanning their LinkedIn profiles and activity, surfacing recent insights about their companies through B2B intelligence APIs and web searches. Scored insights for relevancy and persisted them for future use.
+Wrote an outreach service that produced a multi-step, multi-channel outreach sequence tailored to each prospect's context and insights, covering email, LinkedIn, WhatsApp, and cold calling.
+Wrote integrations that auto-forwarded outreach sequences to configured sequencers or CRM when enabled. Integrations included Apollo.io, Reply.io, Lemlist, Instantly, HeyReach, Salesloft, Hubspot, and Smartlead.
+Integrated LLM models using OpenRouter, provided fallbacks for LLM models and LinkedIn vendors, set up error monitoring, and implemented a valid JSON schema using structured outputs.
+Technologies: Node.js, React, TypeScript, Redis, JavaScript, Supabase, OpenRouter, OpenAI API, Perplexity, Papertrail, Heroku, Zod, AI Integration, Full-stack Development, Artificial Intelligence (AI), APIs, Claude Code, Codex, REST APIs, Agentic AI, API Integration, Integrations, Large Language Models (LLMs), User Interface (UI), Full-stack, PostgreSQL, Web Development, Mobile, User Experience (UX), CRM, Code Review, Technical Project Management, Architecture, Project Management, Bug Fixes, SQL, API Design, Startups, Security, CI/CD Pipelines, Encryption, UI Development, OpenAI, Vercel, AI Agents, OpenAI SDK, Fastify, Resend, Agentic Coding, Tailwind CSS, CSS, HTML, Microservices, AI Tools, Stripe, AI-assisted Development, Clean Code, SaaS, AI Engineering, AI Architecture, Front-end, Claude, Testing, Jira, Design, Technical Leadership, Software as a Service (SaaS), Web Applications, AI Model Integration, Next.js, System Architecture, Document Parsing, AI Automation, CSV, Data Processing, Workflow Automation, Leadership, API Development, Vibe Coding, Cursor AI, Software Architecture, Go-to-market (GTM) Strategy, LLM Integration, Product Roadmaps, Grok, Early-stage Startups, Multi-tenant Architecture, Data Security, Retrieval-augmented Generation (RAG), Data Modeling, AI Development, Back-end, ChatGPT API, Code Auditing, Authentication, Product Management, Docker, Solutioning
+Co-founder, CTO
+2024 - 2025
+CallGenius (Voice AI Receptionist)
+Built and deployed a multilingual inbound voice AI agent for medical clinics that answered queries, provided doctor availability, and booked appointments.
+Built a custom telephony integration for the agent to answer inbound phone calls in real time, using Exotel, a local Twilio alternative, for the telephony infrastructure.
+Configured each business's calls to be forwarded to a dedicated Exotel number, with incoming calls opening a WebSocket connection to the application server.
+Evaluated various speech-to-text (STT) and text-to-speech (TTS) providers, including Deepgram, ElevenLabs, Azure, Google, Play.ht, AssemblyAI, and OpenAI Whisper.
+Ensured near-real-time latency using a bidirectional streaming architecture that chained fast STT, LLM, and TTS services. Used endpointing to detect when users stopped speaking and handled interruptions to reduce dead responses.
+Built a LangChain agent that responded to users using tools to identify doctors, check the knowledge base, check available appointment times, and schedule appointments.
+Deployed the service at two hospitals and three clinics.
+Implemented a Duckling service, using Facebook's open-source library, to parse dates and times from transcribed Hindi and English speech.
+Technologies: Python, FastAPI, LangChain, Large Language Models (LLMs), OpenAI, OpenAI SDK, OpenAI GPT-3 API, OpenAI GPT-4 API, WebSockets, Azure, Azure Text to Speech, Heroku, LangSmith, LangGraph, OpenAI API, Speech-to-Text (STT), Text-to-Speech (TTS), Deepgram, ElevenLabs Solutions, FAISS, RAG Systems, Microservices, AI Tools, Twilio, AI-assisted Development, Clean Code, SaaS, AI Engineering, AI Architecture, Front-end, Chatbots, Claude, Testing, Design, Technical Leadership, Software as a Service (SaaS), AI Model Integration, Healthcare Software, System Architecture, AI Automation, Workflow Automation, API Development, Vibe Coding, Microsoft Azure, Software Architecture, Go-to-market (GTM) Strategy, LLM Integration, Product Roadmaps, Early-stage Startups, Multi-tenant Architecture, Retrieval-augmented Generation (RAG), Data Modeling, AI Development, Back-end, ChatGPT API, WebRTC, Code Auditing, Authentication, Product Management, Docker, Solutioning
+Co-founder
+2013 - 2025
+Hot Cocoa Software
+Created a multitude of mobile and web apps, many of which won awards and were featured on the App Store or the Play Store.
+Worked with many clients, including startups, SMEs, and large enterprises. Involved in all steps of the process, from proposals, design, and development to the final delivery. Clients include Dell, Convergys, ixigo, and Tapzo (acquired by Amazon).
+Completed several apps, including a music app, a travel search app, a hotel booking app for mobile travelers, an official app for a sports team, and an app that lets users locate nearby beacons or broadcast a beacon signal.
+Received the ixiGem award from ixigo for outstanding work done on their mobile app at their annual gala.
+Hired and trained other developers in mobile and web development. Many of the developers have gone on to join companies like Google, Microsoft, and unicorn startups.
+Technologies: Git, Android, iOS, Objective-C, Swift, React Native, Expo, React, Python, Node.js, TypeScript, JavaScript, Full-stack Development, APIs, REST APIs, Integrations, Large Language Models (LLMs), MySQL, User Interface (UI), Agentic AI, Full-stack, PostgreSQL, Web Development, Mobile, User Experience (UX), CRM, Code Review, Technical Project Management, Architecture, Project Management, iPhone, Bug Fixes, SQL, API Integration, API Design, Cloudflare, Startups, Cloudflare Durable Objects, Security, CI/CD Pipelines, Encryption, UI Development, OpenAI, Vercel, AI Agents, OpenAI SDK, Fastify, Resend, Next.js, Tailwind CSS, NestJS, CSS, HTML, Amazon Web Services (AWS), Microservices, AWS Lambda, AI Tools, CMS, Twilio, Stripe, Clean Code, SaaS, Front-end, Chatbots, MongoDB, Testing, Design, Technical Leadership, Web Applications, Mobile Development, .NET, C#, Healthcare Software, System Architecture, HIPAA, Document Parsing, AI Automation, CSV, Data Processing, Workflow Automation, Education Technology (Edtech), Leadership, API Development, Microsoft Azure, Software Architecture, Go-to-market (GTM) Strategy, LLM Integration, Early-stage Startups, Multi-tenant Architecture, Google Cloud Platform (GCP), Data Security, Data Modeling, Airtable, Django, Back-end, WebRTC, Code Auditing, Authentication, Docker, Solutioning
+Co-founder & CTO
+2012 - 2013
+Playcez Technologies, Pvt., Ltd.
+Put together, managed, and trained the core technical staff hired from the Indian Institute of Technology.
+Developed and designed an iPhone app that helps users discover places, events, and activities in a neighborhood.
+Populated relevant information from our data partners using Python scripts and wrote an API to be consumed by the iPhone app.
+Helped raise $500,000 in seed funding from some of India's most prominent investors and received coverage in TechCrunch, The Next Web, The Times of India, etc. Acquired by IndiaMART (India's largest B2B marketplace).
+Technologies: Git, Python, Core Location, Xcode, iOS, Objective-C, Android, APIs, REST APIs, Integrations, MySQL, User Interface (UI), Full-stack, PostgreSQL, Web Development, Mobile, User Experience (UX), Code Review, Technical Project Management, Architecture, Project Management, iPhone, Bug Fixes, SQL, JavaScript, API Integration, API Design, Startups, CI/CD Pipelines, UI Development, HTML, Clean Code, Front-end, Design, Technical Leadership, Web Applications, Mobile Development, System Architecture, Leadership, API Development, Software Architecture, Product Roadmaps, Early-stage Startups, Data Security, Data Modeling, Back-end, Code Auditing, Authentication, Product Management
+Co-founder
+2011 - 2012
+What An App
+Built an identification guide iOS app for the shorefish fauna of the Tropical Eastern Pacific for the Smithsonian Tropical Research Institute.
+Created a personal dining journaling iOS app for foodies, allowing users to search, rate, and review nearby restaurants. Users could record meals at restaurants, making it easy to recall past experiences and see which dishes they loved or hated.
+Created a simple, professional digital protractor iOS app that auto-finds angles (using real-time image processing algorithms) with a single touch or allows manual calculation from images stored in the user's phone.
+Developed an enterprise iPad app for maintaining a portfolio and trading stocks for a California-based company.
+Built an iPhone and iPad app to help school teachers with classroom management for a UK-based company.
+Technologies: Git, Xcode, iOS, Objective-C, APIs, REST APIs, User Interface (UI), Mobile, User Experience (UX), Code Review, Technical Project Management, Architecture, Project Management, iPhone, Bug Fixes, SQL, API Integration, Startups, UI Development, Clean Code, Design, Technical Leadership, Computer Vision, Image Processing, Mobile Development, System Architecture, CSV, Workflow Automation, Software Architecture, Early-stage Startups, Data Modeling, Code Auditing, Authentication, Solutioning
+Senior Associate
+2008 - 2010
+Genpact Headstrong Capital Markets
+Created enterprise systems for Goldman Sachs and Morgan Stanley.
+Developed a document repository system (for outgoing/incoming confirmations and rates like LIBOR) for an investment bank, which automated the handling and processing of documents.
+Built an inventory management system for an investment bank. Available positions from the various lender accounts were seamlessly incorporated (through Autosys jobs using EJBs) and provided to the traders in an easy-to-use GUI.
+Reduced the response time of systems by redesigning the database and optimizing database queries.
+Technologies: PuTTY, Jakarta EE (Java EE or J2EE), CVS, Perforce, HTML, SQL, IBM Db2, Sybase, WebLogic, Enterprise Java Beans (EJB), FitNesse, Autosys, JDBC, Spring, Hibernate, C++, C, Perl, Java, APIs, REST APIs, Integrations, Full-stack, Web Development, Code Review, Architecture, Bug Fixes, API Integration, API Design, UI Development, Web Applications, Document Parsing, CSV, Data Processing, Workflow Automation, API Development, Software Architecture, Data Security, Data Modeling, Back-end
+Project History
+Genie Realty
+https://genierealty.co/
+I built a real estate portal to help users discover verified luxury builder floors that match their exact requirements: budget, builder quality, floor number, and proprietary parameters such as park view, corner unit, road width, exact directions, service lane, and Vastu. For example, users could search for a north-east-facing, two-sided, open, gated lane with a service road.
+
+I launched other tools, such as:
+• Location discovery: helping users locate which localities have floors that they target as per their budget, plot size, and floor preference
+• Home price estimator: plot, bungalow, floor price estimator for property owners
+• Joint-venture calculator: modeled an indicative split between landowner and developer for a builder-floor redevelopment
+Dell - Employee Commute Apps
+I built employee commute apps for thousands of Dell India employees, drivers, and transport supervisors.
+
+The employee app allows employees to book a cab for pickup to the office or drop-off at home, track their cabs, view their roster, cancel pickups or drop-offs, and provide feedback on their trips. It was built with React Native and Expo.
+• Built a native Android app for drivers to manage upcoming trips, boarding, no-shows, scanning employee QR codes, and navigating to pickup locations.
+• Created a native Android app for supervisors to assign vehicles and drivers to routes.
+• Built a back-end integration to hide an employee's phone number when they call the driver, using masked calling.
+• Maintained and supported the apps for five years.
+ixigo Mobile App
+https://apps.apple.com/in/app/ixigo-train-bus-metro-ticket/id1148984317
+I architected and built the initial version of the ixigo mobile app and led its mobile team for over two years. The app supported booking and tracking flights, trains, buses, and hotels, as well as destination travel guides, places to visit, things to do, places to eat, and other features for travelers. It now has over 100 million users and ranks among the top 10 most downloaded travel apps globally. During my engagement, the app was featured more than six times on the App Store and Play Store, and I received the ixiGem award for outstanding work on the app at the company's annual gala.
+Convergys MyTransport
+The Convergys MyTransport app for Android, iOS, and Windows Phone helps Convergys India's employees travel hassle free, improves safety, and saves time, every day, by avoiding unnecessary phone calls. Real-time cab info, roster, and scheduling options are only a couple of taps away!
+
+The app made it to #1 in the Business category for both the "Top New Free" and "Trending" sections on the Play Store.
+Remote Patient Monitoring Kiosk App for Heal.com (Acquired by Humana)
+I architected and built the remote patient monitoring kiosk app for Heal, an in-home primary care and telehealth company, based out of Los Angeles.
+
+The app automatically logged and sent patients' health readings to their Heal medical team, any time they took a reading at home. Patients were supplied with the Android device with the kiosk app pre-installed and peripherals already connected. Supported peripherals included blood pressure monitors, heart rate monitors, weighing scales, glucometers (glucose meters), pulse oximeters, and thermometers.
+
+The app used Bluetooth Low Energy (BLE) technology to connect and receive data from peripherals.
+
+The app removed the need for elderly patients to record or type measurements.
+Android App: Tapzo (Sequoia Capital Portfolio)
+Tapzo (previously Akosha), is India's first All-in-One App: Recharge prepaid mobile & DTH, pay postpaid mobile, electricity & other utility bills, book cabs/taxis & autos, flights, order food, find best offers, deals & coupons, book home services, appliance repairs and vehicle repairs.
+
+- Millions of downloads
+- Raised USD $16 million in funding from Sequoia Capital four months after the app's launch
+- Climbed to #3 on the Play Store in the Lifestyle category
+The Tribe app for Apache Industrial Services
+Architected and built the app for Texas-based Apache Industrial Services (as a contractor for ChaiONE).
+
+The Tribe is a talent management app that connects craftsmen to Apache Industrial Services’ technical resource team. After applying, craftsmen can be registered in their system and connected to projects.
+
+With The Tribe, craftsmen and employees of Apache Industrial Services can log their past work experience and documentation, and managers can quickly and easily relay job updates to their crews.
+Vorto.ai: Supply Chain and Logistics Platform for Oilfield and Energy Services
+https://vorto.ai/
+Vorto.ai (formerly ShaleApps) automates the work order-to-cash collection process for leading oil and gas operators and vendors by providing a stack of transport logistics applications.
+
+I worked for over 5 years with Vorto.ai and worked on various products:
+
+• Driver app: The app helps companies keep track of their fleet in real-time, see truck states, and allows drivers to search for any well site in Texas. I architected and built the app, its used by drivers and collects the route data in the background (route waypoints, shifts, field tickets, etc.). The app collects location data in a manner similar to how Uber works (I also worked on the web app where the real-time location of the fleet can be viewed and routes taken by the driver can be replayed). Realm was used for local storage of data. AlamoFire was used for network communication.
+
+• Platform: worked on the back end and helped in building the accounting, logistics, and work order modules.
+
+• 5F app: Worked on the 5F app, which provides drivers and owner-operators access to Over The Road work across North America.
+iOS App: Movemedical
+https://www.movemedical.com/product/
+Medical device sales, marketing, and ops teams use Movemedical when they are ready to increase sales, strengthen physician relationships, and gain true inventory control and visibility.
+
+I worked as the sole iOS developer for the app.
+iOS App: MAGNIFI
+The app lets users explore their local music scene, discover new artists, connect with friends, and see more live shows. The app is a 2013 Webby Award nominee in the company of Pandora, Songza, and Vevo Mobile, and a 2013 W3 Awards Silver Winner in the Mobile Music Apps category. Featured app in the Music category on the App Store.
+iOS App: Houston Dynamo
+The app lets fans stay connected year-round with the official Houston Dynamo American soccer team. Users can see the latest Dynamo news, video, social media content, and more. Featured app in the Sports category on the App Store.
+iOS App: PayZONE
+The app is intended to provide customers and Baker Hughes personnel with a unified source of completions and production information. PayZONE facilitates the solutions process and helps to target needs through its ever-expanding catalog of products and solutions from Baker Hughes’ Completions Services.
+
+PayZONE app users will experience an interactive rich content library that includes product overviews, catalogs, case histories, videos, the Tech Facts Handbook, and more. The "My Binders" feature functions as a virtual filing system, allowing users to store and email files directly from the app. PayZONE has also replicated the "Tech Facts Handbook" and "Technical Support Portal" within the app interface, in which the "Technical Support Ticket" connects users to the TSP for quick answers to their technical inquiries.
+iOS App: StockNerd
+StockNerd is a stock and portfolio tracking app that helps users learn from other investors through features such as community discussions and a leaderboard.
+
+I was the sole app developer until the app launch. The "Show HN" post showcasing the app reached number three on Hacker News.
+Education
+2004 - 2008
+Bachelor's Degree in Electrical Engineering
+Indian Institute of Technology - Kanpur, India
+
+Skills
+Libraries/APIs
+Facebook iOS SDK, Node.js, React, OpenAI API, REST APIs, API Development, X (formerly Twitter) SDK, Stripe, WebRTC, JDBC, RxSwift, Flurry, Zod, Stripe API
+
+Tools
+Codex, Claude Code, Expo, Claude, Jira, Xcode, Git, Autosys, FitNesse, Perforce, CVS, PuTTY, ITerm, SourceTree, Google Analytics, Adobe Photoshop, Sketch, Papertrail
+
+Languages
+SQL, Swift, JavaScript, Swift 2, Python, Objective-C, TypeScript, CSS, HTML, Java, Kotlin, C#, Perl, C, C++
+
+Frameworks
+React Native, Next.js, Fastify, Tailwind CSS, NestJS, .NET, Core Location, Hibernate, Spring, LangGraph, Django
+
+Paradigms
+Agile Software Development, Microservices, Clean Code, Mobile Development, Testing, Reactive Programming
+
+Platforms
+iOS, Heroku, Mobile, Android, Azure, Vercel, Amazon Web Services (AWS), AWS Lambda, Twilio, Google Cloud Platform (GCP), Docker, Jakarta EE (Java EE or J2EE), MacOS, Visual Studio Code (VS Code), LangSmith, Grok
+
+Storage
+PostgreSQL, MySQL, MongoDB, Sybase, IBM Db2, Redis
+
+Industry Expertise
+Project Management
+
+Other
+OpenRouter, AI Integration, Full-stack Development, Artificial Intelligence (AI), APIs, Agentic AI, API Integration, Integrations, Large Language Models (LLMs), Full-stack, Web Development, Code Review, Technical Project Management, Architecture, iPhone, Bug Fixes, API Design, OpenAI, AI Agents, OpenAI SDK, Agentic Coding, AI Tools, AI-assisted Development, AI Engineering, Front-end, Web Applications, AI Model Integration, System Architecture, Document Parsing, AI Automation, CSV, Data Processing, Workflow Automation, Vibe Coding, Cursor AI, Software Architecture, LLM Integration, Early-stage Startups, Multi-tenant Architecture, Data Modeling, AI Development, Back-end, ChatGPT API, GPS, Code Auditing, Authentication, Solutioning, User Interface (UI), Startups, Supabase, FastAPI, User Experience (UX), CRM, Cloudflare, Security, CI/CD Pipelines, UI Development, Resend, SaaS, AI Architecture, Chatbots, Design, Technical Leadership, Travel, Software as a Service (SaaS), Healthcare Software, Education Technology (Edtech), Leadership, Product Roadmaps, Data Security, Retrieval-augmented Generation (RAG), Product Management, WebLogic, Dash, Vi, WebSockets, Enterprise Java Beans (EJB), Perplexity, LangChain, Azure Text to Speech, Speech-to-Text (STT), Text-to-Speech (TTS), Deepgram, ElevenLabs Solutions, Cloudflare Durable Objects, Encryption, OpenAI GPT-3 API, OpenAI GPT-4 API, FAISS, RAG Systems, CMS, Logistics, Computer Vision, Image Processing, Bluetooth, Bluetooth Low Energy (BLE), HIPAA, Microsoft Azure, Go-to-market (GTM) Strategy, Airtable
