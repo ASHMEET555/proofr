@@ -52,6 +52,19 @@ Weighted scorer, `/discover` filters, founder links, `npm run matching:examples`
 - Decisions: `test_sent` only via send route. Approve requires `ready` first. One outreach row per founder unchanged.
 - Next: Phase 7 dashboard polish and e2e documentation.
 
+## Phase 7 — Polish, dashboard, data quality, Playwright
+
+- Implemented: Overview dashboard from SQLite, `/data-quality`, AppNav, Playwright e2e, Ananya PDF via pdf-lib, six more sourced companies (30 total).
+- Files: `src/app/page.tsx`, `src/app/data-quality/page.tsx`, `src/components/app-nav.tsx`, `tests/e2e/outreach.spec.ts`, `playwright.config.ts`, `scripts/append_phase7_startups.py`.
+- Tests: unit suite plus `npm run test:e2e`.
+- Problems: Hiring notes still 0. Individual profile facts still not edited in the UI.
+- Next: Phase 8 docs.
+
+## Phase 8 — Submission pack
+
+- Implemented: `docs/methodology.md` (nine headings), `docs/cost_analysis.md`, `docs/walkthrough.md`, `docs/e2e_validation.md`, README rewrite.
+- Google Doc was not created from this environment.
+
 ## Phase 2 — Dataset
 
 - Researched: Official about, leadership, team, and contact pages, read on 7 December 2026 with Exa page reads and direct fetches. Company directories and news were not used as facts.
@@ -59,8 +72,20 @@ Weighted scorer, `/discover` filters, founder links, `npm run matching:examples`
 - Files: `data/startups.csv`, `data/founders.csv`, `data/sources.csv`, `data/quality_report.json`, `data/QUALITY.md`, `scripts/write_phase2_dataset.py`, `research/founder_email_methodology.md`, `README.md`.
 - Tests: `npm test` 16 passed. `npm run lint` passed. `npm run build` passed. `npm run db:reset` loaded 24 startups, 51 founders, and 177 evidence rows. Profile and outreach were empty before the reset.
 - Results: Quality report shows 2 publicly confirmed role emails, 0 personal emails, 0 inferred emails, 49 unknown contacts, 0 hiring notes, and 100% required-evidence coverage. The database names are ACKO, Chargebee, CleverTap, Coverfox, Decentro, EnKash, FYERS, Gupshup, Hasura, Innovaccer, Masai, PhonePe, Postman, Practo, Sarvam AI, Scaler, Setu, Skyroot, Unacademy, Upstox, Whatfix, Yellow.ai, Zerodha, and Zoho.
-- Problems: The sample is 24, under the 30-company floor. Razorpay, Groww, CRED, Paytm, Policybazaar, Khatabook, ToolJet, Orange Health, Porter, and BharatPe loaded without a named founder. BrowserStack names founders and does not state an India office. Meesho, Shiprocket, Ather, Hevo, Darwinbox, and MoEngage did not return a usable page.
+- Problems: Historical 24-company sample; later expanded to 30 (see Phase 7). Remaining exclusions still apply. Razorpay, Groww, CRED, Paytm, Policybazaar, Khatabook, ToolJet, Orange Health, Porter, and BharatPe loaded without a named founder. BrowserStack names founders and does not state an India office. Meesho, Shiprocket, Ather, Hevo, Darwinbox, and MoEngage did not return a usable page.
 - Decisions: A missing name or a missing India office meant the company was skipped. Setu's people keep the CRO, CPO, and CTO titles from the team page. MX existence was not treated as proof a mailbox works.
 - Next: Phase 3 can start on this sample. More companies can be added only from pages that name a person and an India office.
 
 Versions recorded at the end of this session: Node 24.22.1, Next.js 16.5.0, React 19.3.1, TypeScript 5.9.3.
+
+## Phase 7 — Product polish and E2E
+
+- Dataset: 30 startups, 61 founders, 237 evidence (`npm run data:report`). Added Cashfree, Kissflow, Dukaan, InMobi, Freshworks, Delhivery from official pages.
+- UI: global nav, dashboard from SQLite, `/data-quality` live stats, screenshots in `docs/assets/`.
+- Tests: Vitest 45 passed. Lint passed after ignoring Playwright output dirs. Playwright `tests/e2e/outreach.spec.ts` **1 passed** on Chromium against `data/e2e.db`. Founder `requestedTo` send returns 403; PATCH `test_sent` returns 400.
+- Known gaps: hiring notes still 0; profile facts not individually deleted in UI; Google Doc not published; code not pushed.
+
+## Phase 8 — Submission documentation
+
+- `docs/methodology.md` (nine required headings), `docs/cost_analysis.md`, `docs/walkthrough.md`, `docs/e2e_validation.md`, README workflow and screenshot links.
+- Manual remaining: git commit/push if authorized, paste methodology into Google Docs, Tally form https://tally.so/r/KplXXz.

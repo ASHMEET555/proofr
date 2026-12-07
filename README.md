@@ -1,50 +1,109 @@
 # Aagaz
 
-A local, single-user tool for researching Indian startup founders and preparing outreach. Phase 0–6 are in place: profile through outreach tracker with simulation-first send guard. `OUTREACH_MODE=simulation` is the default; SMTP is optional and only delivers to `ALLOWED_TEST_EMAIL`. Polish and submission pack are later phases.
+Local, single-user desk for sourced Indian startup founders, ranked matches, and fact-grounded outreach drafts. Founder inboxes cannot be emailed. Default send mode is simulation.
 
-The files in `data/` are a sourced sample of 24 Indian technology companies, read from their own sites on 7 December 2026. See `data/QUALITY.md`. The fictional loader fixture remains in `tests/fixtures/` and is what `npm test` uses.
+Ananya Rao is a **fictional** demo profile.
 
-## Requirements
+## Problem
 
-- Node.js 24. This project was built on 24.22.1.
-- npm
+Students and early-career engineers need named people at Indian technology companies and a reason to write — without buying a prospecting suite or sending unsolicited mail from an agent.
 
-## Setup
+## Features
 
-```bash
+- CSV-backed directory with evidence URLs
+- CV upload (PDF/DOCX/TXT) and editable preferences
+- Weighted discovery and founder pages
+- Overlap / conservative email templates with grounding
+- Outreach tracker, notes, follow-ups
+- Simulation send; optional SMTP only to `ALLOWED_TEST_EMAIL`
+
+## Workflow
+
+`/profile` (load sample) → `/discover` → `/founders/[id]` → draft → `/outreach/[id]` (ready → approve → simulate) → `/outreach` → `/data-quality`
+
+## Screenshots
+
+Captured from the running app during `npm run test:e2e` (7 December 2026):
+
+- [Dashboard](docs/assets/dashboard.png)
+- [Profile](docs/assets/profile.png)
+- [Discover](docs/assets/discover.png)
+- [Founder](docs/assets/founder.png)
+- [Email editor](docs/assets/email-editor.png)
+- [Outreach tracker](docs/assets/outreach.png)
+- [Data quality](docs/assets/data-quality.png)
+
+## Stack
+
+Next.js 16.5, React 19, TypeScript, Tailwind 4, shadcn/ui, Node `node:sqlite`, Vitest, Playwright.
+
+## Architecture
+
+See `docs/architecture.md`. SQLite file is gitignored. App Router server code reads the database after `connection()`.
+
+## Layout
+
+```
+src/app          routes and APIs
+src/lib          ingest, profile, matching, email, outreach
+data             CSVs, quality report, samples
+docs             methodology, cost, walkthrough, e2e
+tests/unit       Vitest
+tests/e2e        Playwright
+```
+
+## Prerequisites
+
+Node.js 24 (built on 24.22.1). npm.
+
+## Install and run
+
+```powershell
 npm install
 copy .env.example .env
 npm run db:reset
 npm run dev
 ```
 
-Open http://localhost:3000. The home page runs `SELECT 1` and reports whether foreign keys are on.
+Open http://localhost:3000. `db:reset` wipes profile and outreach. Use `npm run db:seed` to refresh the directory only.
 
-`OUTREACH_MODE` must be `simulation` or `smtp`. The default is `simulation`. No email is sent in this phase.
+## Environment
 
-## Commands
+`.env.example`: `DATABASE_PATH=data/aagaz.db`, `OUTREACH_MODE=simulation`, empty SMTP fields. Never put a founder address in `ALLOWED_TEST_EMAIL`.
 
-- `npm run dev` starts the app.
-- `npm test` runs Vitest.
-- `npm run lint` runs ESLint.
-- `npm run db:seed` validates `data/*.csv` and upserts startups, founders, and evidence. It keeps the local profile and outreach for founders that are still in the file.
-- `npm run db:reset` deletes profile, outreach, and directory rows, then loads `data/*.csv` again.
-- `npm run data:report` writes `data/quality_report.json` from the database.
-- `npm run matching:examples` prints two scorer examples for `docs/matching_methodology.md`.
+## Tests
 
-Routes: `/profile`, `/discover`, `/founders/[id]`, `/outreach`, `/outreach/[id]`.
+```powershell
+npm test
+npm run lint
+npm run build
+npm run test:e2e
+npm run data:report
+npm run matching:examples
+```
 
-Tests use temporary databases. They do not reset `data/aagaz.db`.
+E2E uses `data/e2e.db`, not your personal database.
 
-## Database
+## Email methodology
 
-SQLite lives at `data/aagaz.db` unless `DATABASE_PATH` says otherwise. The file is gitignored. Delete it if you need a completely fresh file after a schema change. `npm run db:reset` clears rows. It does not drop tables.
+Public pages only. Role inboxes are not personal. MX ≠ deliverable mailbox. See `docs/methodology.md` heading 3 and `research/founder_email_methodology.md`.
+
+## Limitations
+
+Thirty sourced companies is the floor, not market coverage. Most founder emails are unknown. Hiring notes are empty. Matching is rule-based, not an LLM.
 
 ## Docs
 
-- `docs/architecture.md`
-- `docs/implementation_plan.md`
-- `docs/progress.md`
-- `research/`
+- `docs/methodology.md` — nine headings for Google Docs paste
+- `docs/cost_analysis.md`
+- `docs/walkthrough.md`
+- `docs/e2e_validation.md`
+- Assignment brief: `Proofr _ Tech Internship Assignment Brief.docx`
 
-The assignment brief stays in the repository as `Proofr _ Tech Internship Assignment Brief.docx`.
+## Future
+
+More verified companies and hiring URLs before models or multi-user.
+
+## License
+
+MIT.

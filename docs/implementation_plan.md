@@ -1,6 +1,6 @@
 # Implementation plan
 
-The assignment brief is the product source of truth. This file is the phase list and the gate for each phase. Phases 0–1 and 3–6 are implemented in code. Phase 2 is partial (24 companies, floor 30). Phases 7–8 are not.
+The assignment brief is the product source of truth. This file is the phase list and the gate for each phase. Phases 0–8 are implemented in code. Phase 2 meets the 30-company floor after the 7 December 2026 additions (Cashfree, Kissflow, Dukaan, InMobi, Freshworks, Delhivery). Re-run `npm run data:report` after seed.
 
 ## Phase 0 — Foundation
 
