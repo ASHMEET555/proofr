@@ -24,7 +24,7 @@ export function firstNameFromPerson(name: string): string {
 }
 
 export function descriptionExcerpt(description: string, max = 240): string {
-  const clean = description.trim();
+  const clean = stripEmailAddresses(description.trim());
   if (clean.length <= max) return clean;
   const slice = clean.slice(0, max);
   const lastSpace = slice.lastIndexOf(" ");
@@ -32,10 +32,20 @@ export function descriptionExcerpt(description: string, max = 240): string {
   return slice.slice(0, lastSpace).trim();
 }
 
+function stripEmailAddresses(text: string): string {
+  return text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, " ").replace(/\s+/g, " ").trim();
+}
+
 export function resolveHeadline(profile: UserProfile): string {
-  if (profile.headline?.trim()) return profile.headline.trim();
+  if (profile.headline?.trim()) {
+    const cleaned = stripEmailAddresses(profile.headline.trim());
+    if (cleaned) return cleaned;
+  }
   const education = profile.facts.find((f) => f.kind === "education");
-  if (education?.text.trim()) return education.text.trim();
+  if (education?.text.trim()) {
+    const cleaned = stripEmailAddresses(education.text.trim());
+    if (cleaned) return cleaned;
+  }
   const industry = profile.industries[0] ?? "technology";
   return `someone exploring ${industry}`;
 }
@@ -105,12 +115,12 @@ export function renderEmail(
   variant: number,
 ): RenderedEmail {
   const bundle = buildGenerationBundle(profile, founder, startup);
-  const userFirst = firstNameFromPerson(profile.fullName ?? "Candidate");
+  const userFirst = firstNameFromPerson(stripEmailAddresses(profile.fullName ?? "Candidate"));
   const founderFirst = firstNameFromPerson(founder.name);
   const headline = resolveHeadline(profile);
   const excerpt = descriptionExcerpt(startup.description);
-  const ask = askPhrase(profile.goals, startup.industry);
-  const fullName = profile.fullName?.trim() || "Unknown";
+  const ask = stripEmailAddresses(askPhrase(profile.goals, startup.industry));
+  const fullName = stripEmailAddresses(profile.fullName?.trim() || "Unknown") || "Unknown";
 
   const { factor, unchanged } = selectOverlapFactor(bundle.match, variant);
   const overlapFactors = [
@@ -149,7 +159,9 @@ export function renderEmail(
     };
   }
 
-  const { sentence, facts } = overlapSentence(factor, bundle);
+  const overlap = overlapSentence(factor, bundle);
+  const sentence = stripEmailAddresses(overlap.sentence);
+  const facts = overlap.facts.map(stripEmailAddresses);
   const overlapLabel =
     factor === "skill" ? pickOverlapSkill(profile, startup) : factor === "hiring" ? "Hiring fit" : "Shared focus";
   const usedFactTexts = [

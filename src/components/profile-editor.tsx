@@ -6,11 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { persistFromUserProfile } from "@/lib/profile/snapshot";
 import type { ProfileFact, UserProfile } from "@/lib/profile/types";
 
 const KINDS = ["education","experience","skill","project","interest","achievement","raw"] as const;
 function listToText(v: string[]) { return v.join("\n"); }
-function textToList(v: string) { return v.split("\n").map(s => s.trim()).filter(Boolean); }
+function textToList(v: string) {
+  return v.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+}
 
 export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
   const [profile, setProfile] = useState<UserProfile | null>(initial);
@@ -23,6 +26,16 @@ export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
   const [editText, setEditText] = useState(""); const [editKind, setEditKind] = useState<string>("raw");
   const [newText, setNewText] = useState(""); const [newKind, setNewKind] = useState<string>("experience");
   const fileRef = useRef<HTMLInputElement>(null);
+  const completeBits = [
+    Boolean(profile?.fullName?.trim()),
+    Boolean(profile?.headline?.trim()),
+    skills.length > 0,
+    Boolean(profile?.facts?.length),
+    Boolean(profile?.industries?.length),
+    Boolean(profile?.goals?.length),
+    Boolean(profile?.locations?.length),
+  ];
+  const percent = Math.round((completeBits.filter(Boolean).length / completeBits.length) * 100);
 
   async function refresh() { const r = await fetch("/api/profile"); const d = await r.json() as { profile: UserProfile | null }; setProfile(d.profile); setSkills(d.profile?.skills ?? []); }
   async function uploadCv(file: File) {
@@ -33,12 +46,16 @@ export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
     const data = await res.json() as { profile?: UserProfile; error?: string };
     setBusy(false);
     if (!res.ok) { setMessage(data.error ?? "Upload failed."); toast.error(data.error ?? "Upload failed."); return; }
-    setProfile(data.profile ?? null); setSkills(data.profile?.skills ?? []); setMessage("CV parsed into profile facts."); toast.success("CV parsed into profile facts.");
+    setProfile(data.profile ?? null); setSkills(data.profile?.skills ?? []);
+    if (data.profile) persistFromUserProfile(data.profile);
+    setMessage("CV parsed into profile facts."); toast.success("CV parsed into profile facts.");
   }
   async function loadSample() {
     setBusy(true); const res = await fetch("/api/profile/sample", { method: "POST" }); const data = await res.json() as { profile?: UserProfile; error?: string }; setBusy(false);
     if (!res.ok) { setMessage(data.error ?? "Sample load failed."); return; }
-    setProfile(data.profile ?? null); setSkills(data.profile?.skills ?? []); setMessage("Loaded fictional Ananya Rao sample."); toast.success("Sample loaded.");
+    setProfile(data.profile ?? null); setSkills(data.profile?.skills ?? []);
+    if (data.profile) persistFromUserProfile(data.profile);
+    setMessage("Loaded fictional Ananya Rao sample."); toast.success("Sample loaded.");
   }
   async function save(form: HTMLFormElement) {
     setBusy(true); setMessage(null);
@@ -47,14 +64,19 @@ export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
     const res = await fetch("/api/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const data = await res.json() as { profile?: UserProfile; error?: string }; setBusy(false);
     if (!res.ok) { setMessage(data.error ?? "Save failed."); return; }
-    setProfile(data.profile ?? null); setMessage("Profile saved."); toast.success("Profile saved.");
+    setProfile(data.profile ?? null);
+    if (data.profile) persistFromUserProfile(data.profile);
+    setMessage("Profile saved."); toast.success("Profile saved.");
   }
   async function factReq(url: string, method: string, body?: unknown) {
     setBusy(true);
     const res = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
     const data = await res.json() as { error?: string }; setBusy(false);
     if (!res.ok) { toast.error(data.error ?? "Fact update failed."); return false; }
-    await refresh(); return true;
+    await refresh();
+    const latest = await fetch("/api/profile").then((r) => r.json()) as { profile: UserProfile | null };
+    if (latest.profile) persistFromUserProfile(latest.profile);
+    return true;
   }
   async function addFact() { if (await factReq("/api/profile/facts", "POST", { kind: newKind, text: newText })) { setNewText(""); toast.success("Fact added."); } }
   async function saveFact(id: string) { if (await factReq(`/api/profile/facts/${id}`, "PATCH", { kind: editKind, text: editText })) { setEditing(null); toast.success("Fact saved."); } }
@@ -62,6 +84,13 @@ export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex items-center gap-3 text-sm">
+        <span className="tabular font-medium">{percent}% complete</span>
+        <div className="h-2 w-48 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-primary transition-all" style={{ width: `${percent}%` }} />
+        </div>
+        {profile?.updatedAt ? <span className="text-muted-foreground">Saved · {profile.updatedAt}</span> : null}
+      </div>
       <section aria-label="CV upload">
         <div onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
           onDrop={e => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files?.[0]; if (f) void uploadCv(f); }}

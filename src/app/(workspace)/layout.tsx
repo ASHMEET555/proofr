@@ -1,4 +1,5 @@
 import { AppNav } from "@/components/app-nav";
+import { ProfileBridge } from "@/components/profile-bridge";
 import { dashboardCounts } from "@/lib/dashboard";
 import { restoreProfileFromCookie } from "@/lib/profile/cookie";
 
@@ -16,5 +17,10 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
   } catch {
     draftCount = 0;
   }
-  return <AppNav draftCount={draftCount}>{children}</AppNav>;
+  return (
+    <AppNav draftCount={draftCount}>
+      <ProfileBridge />
+      {children}
+    </AppNav>
+  );
 }
