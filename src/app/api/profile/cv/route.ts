@@ -1,3 +1,4 @@
+import { jsonWithProfile } from "@/lib/profile/cookie";
 import { applyCvToProfile } from "@/lib/profile/repository";
 import { extractCvText } from "@/lib/profile/extract";
 
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "No text could be extracted from that file." }, { status: 400 });
     }
     const profile = applyCvToProfile(text, file.name);
-    return Response.json({ profile });
+    return jsonWithProfile({ profile });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return Response.json({ error: message }, { status: 400 });

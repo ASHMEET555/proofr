@@ -1,10 +1,11 @@
+import { jsonWithProfile } from "@/lib/profile/cookie";
 import { getUserProfile, updateUserProfile } from "@/lib/profile/repository";
 import { INDUSTRIES } from "@/lib/ingest/constants";
 
 export const runtime = "nodejs";
 
 export async function GET() {
-  return Response.json({ profile: getUserProfile() });
+  return jsonWithProfile({ profile: getUserProfile() });
 }
 
 export async function PUT(request: Request) {
@@ -27,9 +28,9 @@ export async function PUT(request: Request) {
         ? body.locations.filter((g): g is string => typeof g === "string")
         : undefined,
     });
-    return Response.json({ profile });
+    return jsonWithProfile({ profile });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return Response.json({ error: message }, { status: 400 });
+    return jsonWithProfile({ error: message }, { status: 400 });
   }
 }
