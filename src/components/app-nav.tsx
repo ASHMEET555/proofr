@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/", label: "Overview", key: "1", icon: "◈" },
+  { href: "/dashboard", label: "Overview", key: "1", icon: "◈" },
   { href: "/profile", label: "My Profile", key: "2", icon: "◎" },
   { href: "/discover", label: "Discover Founders", key: "3", icon: "⌕" },
   { href: "/outreach", label: "Outreach", key: "4", icon: "✉" },
@@ -35,7 +35,7 @@ export function AppNav({ draftCount = 0, children }: { draftCount?: number; chil
     <nav aria-label="Primary" className="flex flex-col gap-1">
       <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Workspace</p>
       {links.map(l => {
-        const active = l.href === "/" ? pathname === "/" : pathname === l.href || pathname.startsWith(`${l.href}/`);
+        const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
         return (
           <Link key={l.href} href={l.href} aria-current={active ? "page" : undefined}
             className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors ${active ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground"}`}>
@@ -56,7 +56,7 @@ export function AppNav({ draftCount = 0, children }: { draftCount?: number; chil
     <>
       <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
         <button className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border bg-card md:hidden" aria-label="Open navigation" onClick={() => setOpen(true)}>☰</button>
-        <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+        <Link href="/dashboard" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm text-primary-foreground">Aa</span>
           <span className="text-base">Aagaz</span>
         </Link>

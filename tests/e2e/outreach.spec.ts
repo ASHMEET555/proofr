@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("sample profile through simulated send and data quality", async ({ page, request }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: /Find Indian startup founders/i })).toBeVisible();
+  await page.goto("/dashboard");
   await page.screenshot({ path: "docs/assets/dashboard.png", fullPage: true });
 
   await page.goto("/profile");

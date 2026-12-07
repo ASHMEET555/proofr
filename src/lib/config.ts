@@ -2,7 +2,13 @@ import path from "node:path";
 
 export function databasePath(): string {
   const configured = process.env.DATABASE_PATH?.trim();
-  return configured || "data/aagaz.db";
+  if (configured) return configured;
+  if (process.env.VERCEL === "1") return "/tmp/aagaz.db";
+  return "data/aagaz.db";
+}
+
+export function isVercelDeployment(): boolean {
+  return process.env.VERCEL === "1";
 }
 
 export function resolveFromRoot(file: string): string {

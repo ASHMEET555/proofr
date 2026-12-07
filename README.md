@@ -1,62 +1,61 @@
 # Aagaz
 
-Local, single-user desk for sourced Indian startup founders, ranked matches, and fact-grounded outreach drafts. Founder inboxes cannot be emailed. Default send mode is simulation.
+**Evidence-based Indian startup founder discovery** with explainable matching and **grounded outreach drafts**. Founder inboxes cannot be emailed by default. Send mode is **simulation** unless you explicitly configure SMTP to your own test inbox.
 
-Ananya Rao is a **fictional** demo profile.
+Ananya Rao is a **fictional** demo profile for reviewers.
+
+## Live demo
+
+Deploy to Vercel from `main` (see [docs/deployment.md](docs/deployment.md)). After deploy, add your production URL here.
 
 ## Problem
 
-Students and early-career engineers need named people at Indian technology companies and a reason to write — without buying a prospecting suite or sending unsolicited mail from an agent.
+Students and early-career engineers need **named people** at Indian technology companies and a **factual reason to write**—without buying a prospecting suite or risking unsolicited mail to founders.
+
+## Product flow
+
+1. **Landing** [`/`](http://localhost:3000/) — product introduction  
+2. **Workspace** [`/dashboard`](http://localhost:3000/dashboard) — metrics and top matches  
+3. [**My Profile**](http://localhost:3000/profile) — CV upload or sample, facts, preferences  
+4. [**Discover**](http://localhost:3000/discover) — ranked founders with explanations  
+5. [**Founder**](http://localhost:3000/founders) — evidence and draft email  
+6. [**Outreach**](http://localhost:3000/outreach) — pipeline, notes, follow-ups, simulate send  
+7. [**Data quality**](http://localhost:3000/data-quality) — dataset credibility  
 
 ## Features
 
-- CSV-backed directory with evidence URLs
-- CV upload (PDF/DOCX/TXT) and editable preferences
-- Weighted discovery and founder pages
-- Overlap / conservative email templates with grounding
-- Outreach tracker, notes, follow-ups
-- Simulation send; optional SMTP only to `ALLOWED_TEST_EMAIL`
-
-## Workflow
-
-`/profile` (load sample) → `/discover` → `/founders/[id]` → draft → `/outreach/[id]` (ready → approve → simulate) → `/outreach` → `/data-quality`
+- **30** sourced startups, **61** founders, **237** evidence rows (official websites)
+- Weighted deterministic matching (not LLM rankings)
+- Overlap / conservative templates with `assertGrounded` fact checks
+- Outreach status machine; founder-address send **blocked**
+- Playwright E2E + Vitest unit tests
 
 ## Screenshots
 
-Captured from the running app during `npm run test:e2e` (7 December 2026):
+From `npm run test:e2e` → `docs/assets/`:
 
-- [Dashboard](docs/assets/dashboard.png)
-- [Profile](docs/assets/profile.png)
-- [Discover](docs/assets/discover.png)
-- [Founder](docs/assets/founder.png)
-- [Email editor](docs/assets/email-editor.png)
-- [Outreach tracker](docs/assets/outreach.png)
-- [Data quality](docs/assets/data-quality.png)
+| Screen | File |
+| --- | --- |
+| Dashboard | [dashboard.png](docs/assets/dashboard.png) |
+| Profile | [profile.png](docs/assets/profile.png) |
+| Discover | [discover.png](docs/assets/discover.png) |
+| Founder | [founder.png](docs/assets/founder.png) |
+| Email editor | [email-editor.png](docs/assets/email-editor.png) |
+| Outreach | [outreach.png](docs/assets/outreach.png) |
+| Data quality | [data-quality.png](docs/assets/data-quality.png) |
 
 ## Stack
 
-Next.js 16.5, React 19, TypeScript, Tailwind 4, shadcn/ui, Node `node:sqlite`, Vitest, Playwright.
+Next.js 16.5 · React 19 · TypeScript · Tailwind 4 · shadcn/ui · **`node:sqlite`** · Vitest · Playwright
 
-## Architecture
-
-See `docs/architecture.md`. SQLite file is gitignored. App Router server code reads the database after `connection()`.
-
-## Layout
-
-```
-src/app          routes and APIs
-src/lib          ingest, profile, matching, email, outreach
-data             CSVs, quality report, samples
-docs             methodology, cost, walkthrough, e2e
-tests/unit       Vitest
-tests/e2e        Playwright
-```
+Architecture: [docs/architecture.md](docs/architecture.md)
 
 ## Prerequisites
 
-Node.js 24 (built on 24.22.1). npm.
+- **Node.js 22+** (developed on **24.22.1**; `node:sqlite` required)
+- npm
 
-## Install and run
+## Local setup
 
 ```powershell
 npm install
@@ -65,45 +64,58 @@ npm run db:reset
 npm run dev
 ```
 
-Open http://localhost:3000. `db:reset` wipes profile and outreach. Use `npm run db:seed` to refresh the directory only.
+Open http://localhost:3000
+
+| Command | Purpose |
+| --- | --- |
+| `npm run db:reset` | Wipe DB, seed directory + empty profile/outreach |
+| `npm run db:seed` | Refresh startup CSV only; keeps profile/outreach |
+| `npm run data:report` | JSON quality stats |
+| `npm run matching:examples` | Worked scoring examples |
 
 ## Environment
 
-`.env.example`: `DATABASE_PATH=data/aagaz.db`, `OUTREACH_MODE=simulation`, empty SMTP fields. Never put a founder address in `ALLOWED_TEST_EMAIL`.
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `DATABASE_PATH` | `data/aagaz.db` | On Vercel → `/tmp/aagaz.db` when `VERCEL=1` |
+| `OUTREACH_MODE` | `simulation` | Or `smtp` + allowlisted test email only |
+| `ALLOWED_TEST_EMAIL` | empty | **Never** a founder address |
 
-## Tests
+## Testing
 
 ```powershell
 npm test
 npm run lint
 npm run build
 npm run test:e2e
-npm run data:report
-npm run matching:examples
 ```
 
-E2E uses `data/e2e.db`, not your personal database.
+E2E uses isolated `data/e2e.db`.
 
-## Email methodology
+## Deploy on Vercel
 
-Public pages only. Role inboxes are not personal. MX ≠ deliverable mailbox. See `docs/methodology.md` heading 3 and `research/founder_email_methodology.md`.
+No separate API server. Set `OUTREACH_MODE=simulation`. Use Node **22+**.
 
-## Limitations
+See **[docs/deployment.md](docs/deployment.md)** for env vars, persistence limits, and merge-to-`main` steps.
 
-Thirty sourced companies is the floor, not market coverage. Most founder emails are unknown. Hiring notes are empty. Matching is rule-based, not an LLM.
+**Note:** Vercel’s `/tmp` SQLite is ephemeral—**profile and drafts may reset** between cold starts. The **startup directory re-seeds from CSV** automatically.
 
-## Docs
+## Submission
 
-- `docs/methodology.md` — nine headings for Google Docs paste
-- `docs/cost_analysis.md`
-- `docs/walkthrough.md`
-- `docs/e2e_validation.md`
+- **Tally form:** https://tally.so/r/KplXXz  
+- **Copy/paste answers:** [docs/SUBMISSION.md](docs/SUBMISSION.md)  
+- **Methodology (9 headings):** [docs/methodology.md](docs/methodology.md) or [docs/submission/Aagaz_Methodology.docx](docs/submission/Aagaz_Methodology.docx)  
+- **Walkthrough:** [docs/walkthrough.md](docs/walkthrough.md)  
+- **Costs:** [docs/cost_analysis.md](docs/cost_analysis.md)  
 - Assignment brief: `Proofr _ Tech Internship Assignment Brief.docx`
 
-## Future
+## Known limitations
 
-More verified companies and hiring URLs before models or multi-user.
+- 30 companies is the assignment **floor**, not market coverage  
+- Most founder emails unknown; hiring notes empty in sample  
+- Rule-based matching, not generative AI  
+- Hosted demo on Vercel: non-persistent user data  
 
 ## License
 
-MIT.
+MIT

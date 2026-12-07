@@ -1,7 +1,8 @@
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync, type SqlValue } from "node:sqlite";
 import { databasePath, resolveFromRoot } from "../config";
+import { seedDataset } from "./seed";
 
 const globalForDb = globalThis as typeof globalThis & {
   __aagazDb?: DatabaseSync;
@@ -36,9 +37,32 @@ export function applySchema(db: DatabaseSync): void {
   db.exec(sql);
 }
 
+function ensureDirectoryData(pathName: string): void {
+  const resolved = resolveDatabasePath(pathName);
+  let needsSeed = !existsSync(resolved);
+  if (!needsSeed) {
+    const probe = openDatabase(pathName);
+    try {
+      applySchema(probe);
+      needsSeed = countRows(probe, "startups") === 0;
+    } finally {
+      probe.close();
+    }
+  }
+  const autoSeed =
+    needsSeed &&
+    process.env.NODE_ENV !== "test" &&
+    (process.env.VERCEL === "1" || process.env.AAGAZ_AUTO_SEED === "1");
+  if (autoSeed) {
+    seedDataset({ dataDir: "data", databasePath: pathName, mode: "seed" });
+  }
+}
+
 export function getDb(): DatabaseSync {
   if (!globalForDb.__aagazDb) {
-    const db = openDatabase(databasePath());
+    const pathName = databasePath();
+    ensureDirectoryData(pathName);
+    const db = openDatabase(pathName);
     applySchema(db);
     globalForDb.__aagazDb = db;
   }
