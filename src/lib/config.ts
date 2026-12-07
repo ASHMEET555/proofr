@@ -1,14 +1,20 @@
 import path from "node:path";
 
-export function databasePath(): string {
-  const configured = process.env.DATABASE_PATH?.trim();
-  if (configured) return configured;
-  if (process.env.VERCEL === "1") return "/tmp/aagaz.db";
-  return "data/aagaz.db";
+export function isVercelDeployment(): boolean {
+  const flag = process.env.VERCEL?.trim();
+  return Boolean(flag && flag !== "0" && flag.toLowerCase() !== "false");
 }
 
-export function isVercelDeployment(): boolean {
-  return process.env.VERCEL === "1";
+export function databasePath(): string {
+  const configured = process.env.DATABASE_PATH?.trim();
+  // Lambda /var/task is read-only. DATABASE_PATH=data/aagaz.db from .env.example
+  // must not win on Vercel or SQLite cannot create the file.
+  if (isVercelDeployment()) {
+    if (configured?.startsWith("/tmp/")) return configured;
+    return "/tmp/aagaz.db";
+  }
+  if (configured) return configured;
+  return "data/aagaz.db";
 }
 
 export function resolveFromRoot(file: string): string {

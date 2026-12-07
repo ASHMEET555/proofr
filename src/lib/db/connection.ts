@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync, type SqlValue } from "node:sqlite";
-import { databasePath, resolveFromRoot } from "../config";
+import { databasePath, isVercelDeployment, resolveFromRoot } from "../config";
 import { seedDataset } from "./seed";
 
 const globalForDb = globalThis as typeof globalThis & {
@@ -52,7 +52,7 @@ function ensureDirectoryData(pathName: string): void {
   const autoSeed =
     needsSeed &&
     process.env.NODE_ENV !== "test" &&
-    (process.env.VERCEL === "1" || process.env.AAGAZ_AUTO_SEED === "1");
+    (isVercelDeployment() || process.env.AAGAZ_AUTO_SEED === "1");
   if (autoSeed) {
     seedDataset({ dataDir: "data", databasePath: pathName, mode: "seed" });
   }

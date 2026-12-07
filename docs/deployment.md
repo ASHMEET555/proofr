@@ -39,7 +39,7 @@ Set in Vercel → Settings → Environment Variables:
 | --- | --- | --- |
 | `OUTREACH_MODE` | `simulation` | Required for safe public demo |
 | `ALLOWED_TEST_EMAIL` | *(empty)* | Or your own inbox if you enable SMTP later |
-| `DATABASE_PATH` | *(optional)* `/tmp/aagaz.db` | Auto-set when `VERCEL=1` |
+| `DATABASE_PATH` | omit on Vercel | App **always** uses `/tmp/aagaz.db` on Vercel. Do not set `data/aagaz.db` — `/var/task` is read-only |
 | `AAGAZ_AUTO_SEED` | `1` on Vercel only (automatic) | Set to `1` locally to mimic Vercel auto CSV seed |
 | `SMTP_*` | leave empty | Not needed for simulation |
 
