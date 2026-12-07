@@ -124,5 +124,3 @@ export async function restoreProfileFromCookie(): Promise<void> {
   updateUserProfile(input);
   writeFacts(snapshot.facts ?? []);
 }
-
-export type { ProfileFact };
