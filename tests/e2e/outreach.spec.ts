@@ -9,12 +9,38 @@ test("sample profile through simulated send and data quality", async ({ page, re
   await expect(page.getByText("Loaded fictional Ananya Rao sample.")).toBeVisible();
   await page.getByTestId("profile-save").click();
   await expect(page.getByText("Profile saved.")).toBeVisible();
+
+  // Profile fact CRUD via real API + UI persistence
+  const created = await request.post("/api/profile/facts", { data: { kind: "project", text: "E2E manual fact persistence" } });
+  expect(created.status()).toBe(201);
+  const createdBody = (await created.json()) as { fact: { id: string } };
+  const bad = await request.post("/api/profile/facts", { data: { kind: "nope", text: "x" } });
+  expect(bad.status()).toBe(400);
+  const empty = await request.post("/api/profile/facts", { data: { kind: "project", text: "  " } });
+  expect(empty.status()).toBe(400);
+  const missing = await request.patch("/api/profile/facts/does-not-exist", { data: { text: "x" } });
+  expect(missing.status()).toBe(404);
+  const edited = await request.patch(`/api/profile/facts/${createdBody.fact.id}`, { data: { kind: "project", text: "E2E manual fact edited" } });
+  expect(edited.status()).toBe(200);
+  await page.reload();
+  await expect(page.getByText("E2E manual fact edited")).toBeVisible();
+  const del = await request.delete(`/api/profile/facts/${createdBody.fact.id}`);
+  expect(del.status()).toBe(200);
+  await page.reload();
+  await expect(page.getByText("E2E manual fact edited")).toHaveCount(0);
+  // Re-add so later matching still has rich profile
+  await request.post("/api/profile/facts", { data: { kind: "project", text: "E2E manual fact persistence" } });
+  await page.reload();
   await page.screenshot({ path: "docs/assets/profile.png", fullPage: true });
 
   await page.goto("/discover");
   const list = page.getByTestId("discover-list");
   await expect(list).toBeVisible();
   await expect(list.getByTestId("founder-link").first()).toBeVisible();
+  // industry filter is backed by query logic
+  await page.goto("/discover?industry=developer-tools");
+  await expect(page.getByTestId("discover-list")).toBeVisible();
+  await page.goto("/discover");
   await page.screenshot({ path: "docs/assets/discover.png", fullPage: true });
   await list.getByTestId("founder-link").first().click();
   await expect(page.getByText("Evidence")).toBeVisible();

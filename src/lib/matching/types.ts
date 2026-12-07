@@ -27,6 +27,7 @@ export type RankedStartup = {
 export type DiscoverFilters = {
   query?: string;
   industry?: string;
+  location?: string;
   hiringOnly?: boolean;
   minScore?: number;
 };

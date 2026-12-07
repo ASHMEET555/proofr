@@ -48,6 +48,10 @@ export function rankStartups(profile: UserProfile, filters: DiscoverFilters = {}
   if (filters.industry) {
     ranked = ranked.filter((row) => row.startup.industry === filters.industry);
   }
+  if (filters.location) {
+    const loc = filters.location.trim().toLowerCase();
+    ranked = ranked.filter((row) => `${row.startup.hqCity ?? ""} ${row.startup.hqRegion ?? ""}`.toLowerCase().includes(loc));
+  }
   if (filters.hiringOnly) {
     ranked = ranked.filter((row) => Boolean(row.startup.hiringNote));
   }

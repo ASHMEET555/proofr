@@ -77,7 +77,7 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
       </form>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Drafts you save will show up here.</p>
+        <div className="rounded-xl bg-muted/50 p-6 text-center"><p className="font-medium">Your networking pipeline starts with your first draft.</p><p className="mt-1 text-sm text-muted-foreground">Drafts you save will show up here.</p><Link href="/discover" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground">Discover founders</Link></div>
       ) : (
         <div className="overflow-x-auto rounded-md border">
           <table className="w-full min-w-[960px] text-left text-sm">

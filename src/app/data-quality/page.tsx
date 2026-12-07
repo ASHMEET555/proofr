@@ -10,10 +10,11 @@ export default async function DataQualityPage() {
   const { report } = model;
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-6 py-10">
+    <main className="aagaz-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <div>
-        <p className="text-sm font-medium tracking-wide text-muted-foreground">Data quality</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Startup sample credibility</h1>
+        <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">Data quality</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">Startup sample credibility</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Live values from the local database. Zero hiring notes means no qualifying hiring notes were found and verified — not that no company is hiring. Unknown email does not mean a founder has no email. MX does not prove deliverability. This is a curated sample, not a market census.</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Startups" value={report.startups} />
@@ -113,9 +114,9 @@ export default async function DataQualityPage() {
 
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-lg border p-4">
+    <div className="rounded-2xl border bg-card p-4 shadow-sm">
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
+      <p className="tabular mt-1 text-2xl font-semibold">{value}</p>
     </div>
   );
 }
