@@ -87,6 +87,34 @@ export function collectQualityReport(databasePath: string): QualityReport {
   }
 }
 
+export type ExtendedQuality = {
+  verified: number; corroborated: number; unverified: number; needsReview: number;
+  foundersWithEvidence: number; foundersWithDescription: number; foundersWithIndustry: number;
+  duplicateCompanies: number; duplicateFounders: number; sourceCounts: Record<string, number>;
+  lastIngestion: string | null; failedPagesLastRun: number | null;
+};
+export function extendedQuality(databasePath: string): ExtendedQuality {
+  const db = openDatabase(resolveDatabasePath(databasePath));
+  try {
+    applySchema(db);
+    const one = (sql: string) => scalar(db, sql);
+    const status = (s: string) => one(`SELECT COUNT(*) AS n FROM founder_verification WHERE status = '${s}'`);
+    const sourceCounts: Record<string, number> = {};
+    try { for (const r of db.prepare("SELECT source_id AS k, COUNT(*) AS n FROM company_sources GROUP BY source_id").all()) sourceCounts[String(r.k)] = numberValue(r.n); } catch { /* table may be empty */ }
+    let lastIngestion: string | null = null; let failedPagesLastRun: number | null = null;
+    try { const r = db.prepare("SELECT finished_at, stats_json FROM ingestion_runs ORDER BY started_at DESC LIMIT 1").get(); if (r) { lastIngestion = typeof r.finished_at === "string" ? r.finished_at : null; const s = JSON.parse(String(r.stats_json || "{}")) as { failedPages?: number }; failedPagesLastRun = s.failedPages ?? null; } } catch { /* no runs */ }
+    return {
+      verified: status("verified"), corroborated: status("corroborated"), unverified: status("unverified"), needsReview: status("needs_review"),
+      foundersWithEvidence: one("SELECT COUNT(DISTINCT entity_id) AS n FROM evidence WHERE entity_type='founder'"),
+      foundersWithDescription: one("SELECT COUNT(*) AS n FROM founders f JOIN startups s ON s.id=f.startup_id WHERE length(trim(s.description))>=40"),
+      foundersWithIndustry: one("SELECT COUNT(*) AS n FROM founders f JOIN startups s ON s.id=f.startup_id WHERE trim(s.industry)!=''"),
+      duplicateCompanies: one("SELECT COUNT(*) AS n FROM (SELECT domain FROM startups GROUP BY domain HAVING COUNT(*)>1)"),
+      duplicateFounders: one("SELECT COUNT(*) AS n FROM (SELECT startup_id, lower(name) FROM founders GROUP BY startup_id, lower(name) HAVING COUNT(*)>1)"),
+      sourceCounts, lastIngestion, failedPagesLastRun,
+    };
+  } finally { db.close(); }
+}
+
 export function writeQualityReport(
   databasePath: string,
   outputPath = "data/quality_report.json",

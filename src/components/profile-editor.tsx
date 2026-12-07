@@ -78,6 +78,22 @@ export function ProfileEditor({ initial }: { initial: UserProfile | null }) {
           <Label className="sr-only" htmlFor="cv-upload">CV upload</Label>
         </div>
         {message ? <p role="status" className="mt-3 text-sm text-muted-foreground">{message}</p> : null}
+        <details className="mt-4 text-left">
+          <summary className="cursor-pointer text-sm font-medium">Or paste CV / bio text</summary>
+          <div className="mt-2 flex flex-col gap-2">
+            <Textarea id="paste-cv" rows={6} placeholder="Paste resume or professional bio text you copied yourself…" aria-label="Paste CV text" />
+            <Button type="button" variant="outline" className="w-fit" disabled={busy} onClick={async () => {
+              const el = document.getElementById("paste-cv") as HTMLTextAreaElement | null;
+              if (!el?.value.trim()) return;
+              setBusy(true);
+              const res = await fetch("/api/profile/paste", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: el.value }) });
+              const data = await res.json() as { profile?: UserProfile; error?: string };
+              setBusy(false);
+              if (!res.ok) { setMessage(data.error ?? "Paste failed."); return; }
+              setProfile(data.profile ?? null); setSkills(data.profile?.skills ?? []); setMessage("Pasted text parsed into profile facts. Review and edit facts below before relying on them."); toast.success("Pasted text parsed.");
+            }}>Parse pasted text</Button>
+          </div>
+        </details>
       </section>
 
       <form key={`${profile?.updatedAt ?? "empty"}-${profile?.facts.length ?? 0}`} className="flex flex-col gap-5" onSubmit={e => { e.preventDefault(); void save(e.currentTarget); }}>

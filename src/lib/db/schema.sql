@@ -139,6 +139,44 @@ CREATE TABLE IF NOT EXISTS outreach (
   updated_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS ingestion_sources (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  base_url TEXT NOT NULL,
+  robots_url TEXT,
+  policy_status TEXT NOT NULL DEFAULT 'pending',
+  policy_notes TEXT,
+  last_run_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ingestion_runs (
+  id TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL,
+  started_at TEXT NOT NULL,
+  finished_at TEXT,
+  status TEXT NOT NULL DEFAULT 'running',
+  dry_run INTEGER NOT NULL DEFAULT 0,
+  stats_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE TABLE IF NOT EXISTS founder_verification (
+  founder_id TEXT PRIMARY KEY REFERENCES founders(id),
+  status TEXT NOT NULL CHECK (status IN ('verified','corroborated','unverified','needs_review')),
+  source_count INTEGER NOT NULL DEFAULT 1,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS company_sources (
+  startup_id TEXT NOT NULL REFERENCES startups(id),
+  source_id TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  country TEXT,
+  batch TEXT,
+  collected_on TEXT NOT NULL,
+  PRIMARY KEY (startup_id, source_id, source_url)
+);
+
 CREATE INDEX IF NOT EXISTS idx_founders_startup ON founders(startup_id);
 CREATE INDEX IF NOT EXISTS idx_evidence_entity ON evidence(entity_type, entity_id);
 CREATE INDEX IF NOT EXISTS idx_evidence_field ON evidence(entity_type, entity_id, field);

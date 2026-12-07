@@ -94,6 +94,18 @@ export function scoreStartupDetailed(profile: UserProfile, startup: StartupRow):
   return { score: Number(score.toFixed(4)), chips, partials };
 }
 
+export function dataCoverage(startup: StartupRow): { coverage: number; missing: string[] } {
+  const checks: Array<[string, boolean]> = [
+    ["description", startup.description.trim().length >= 40],
+    ["industry", Boolean(startup.industry)],
+    ["location", Boolean(startup.hqCity || startup.hqRegion)],
+    ["tags", startup.tags.length > 0],
+    ["hiring information", Boolean(startup.hiringNote)],
+  ];
+  const missing = checks.filter(([, ok]) => !ok).map(([label]) => label);
+  return { coverage: Math.round(((checks.length - missing.length) / checks.length) * 100) / 100, missing };
+}
+
 export function scoreStartup(profile: UserProfile, startup: StartupRow): { score: number; chips: MatchChip[] } {
   const result = scoreStartupDetailed(profile, startup);
   return { score: result.score, chips: result.chips };

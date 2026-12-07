@@ -27,7 +27,8 @@ export function AppNav({ draftCount = 0, children }: { draftCount?: number; chil
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (pathname !== prevPath) { setPrevPath(pathname); setOpen(false); }
 
   const results = links.filter(l => l.label.toLowerCase().includes(query.toLowerCase()));
   const nav = (

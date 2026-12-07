@@ -73,5 +73,7 @@ function shape(
     industry: row.startup.industry,
     score: row.score,
     chips: row.chips,
+    role: null as string | null,
+    location: row.startup.hqCity,
   };
 }

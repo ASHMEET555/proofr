@@ -1,0 +1,27 @@
+{
+  "note": "Manually reviewed relevance against the original 30-startup dataset. Only obvious industry fits labelled; unlabelled is not irrelevant.",
+  "relevance": {
+    "fullstack-developer": [
+      "postman",
+      "hasura"
+    ],
+    "fintech-candidate": [
+      "phonepe",
+      "zerodha",
+      "cashfree"
+    ],
+    "healthtech-candidate": [
+      "practo",
+      "innovaccer"
+    ],
+    "ml-engineer": [
+      "sarvam",
+      "yellow-ai"
+    ],
+    "backend-engineer": [
+      "postman",
+      "hasura",
+      "chargebee"
+    ]
+  }
+}

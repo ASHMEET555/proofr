@@ -1,0 +1,10 @@
+Rohan Shah
+Data Engineer
+Skills
+SQL, Python, ETL, Spark, analytics
+Experience
+Data Engineer building ETL pipelines
+Projects
+Spark analytics pipeline
+Interests
+Data platforms

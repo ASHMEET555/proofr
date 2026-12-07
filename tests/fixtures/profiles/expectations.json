@@ -1,0 +1,126 @@
+{
+  "backend-engineer": {
+    "skills": [
+      "python",
+      "java",
+      "go",
+      "postgresql"
+    ],
+    "signals": [
+      "developer-tools",
+      "saas"
+    ]
+  },
+  "ml-engineer": {
+    "skills": [
+      "python",
+      "pytorch",
+      "computer vision",
+      "nlp"
+    ],
+    "signals": [
+      "ai",
+      "healthtech"
+    ]
+  },
+  "data-engineer": {
+    "skills": [
+      "sql",
+      "python",
+      "etl",
+      "spark"
+    ],
+    "signals": [
+      "analytics"
+    ]
+  },
+  "fullstack-developer": {
+    "skills": [
+      "react",
+      "typescript",
+      "node.js",
+      "next.js"
+    ],
+    "signals": [
+      "developer-tools",
+      "saas"
+    ]
+  },
+  "product-designer": {
+    "skills": [
+      "figma"
+    ],
+    "signals": [
+      "consumer"
+    ]
+  },
+  "product-manager": {
+    "skills": [],
+    "signals": [
+      "saas"
+    ]
+  },
+  "fintech-candidate": {
+    "skills": [
+      "java",
+      "sql"
+    ],
+    "signals": [
+      "fintech"
+    ]
+  },
+  "healthtech-candidate": {
+    "skills": [
+      "python",
+      "pytorch",
+      "computer vision"
+    ],
+    "signals": [
+      "healthtech"
+    ]
+  },
+  "hardware-engineer": {
+    "skills": [
+      "c++"
+    ],
+    "signals": [
+      "iot"
+    ]
+  },
+  "cybersecurity-candidate": {
+    "skills": [
+      "linux"
+    ],
+    "signals": [
+      "security"
+    ]
+  },
+  "operations-candidate": {
+    "skills": [
+      "sql"
+    ],
+    "signals": [
+      "logistics"
+    ]
+  },
+  "growth-candidate": {
+    "skills": [],
+    "signals": [
+      "consumer"
+    ]
+  },
+  "sparse-cv": {
+    "skills": [],
+    "signals": []
+  },
+  "generic-profile": {
+    "skills": [],
+    "signals": []
+  },
+  "conflicting-profile": {
+    "skills": [
+      "python"
+    ],
+    "signals": []
+  }
+}

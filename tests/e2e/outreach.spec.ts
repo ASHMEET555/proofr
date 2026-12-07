@@ -6,9 +6,9 @@ test("sample profile through simulated send and data quality", async ({ page, re
 
   await page.goto("/profile");
   await page.getByTestId("load-sample").click();
-  await expect(page.getByText("Loaded fictional Ananya Rao sample.")).toBeVisible();
+  await expect(page.getByText("Loaded fictional Ananya Rao sample.").first()).toBeVisible();
   await page.getByTestId("profile-save").click();
-  await expect(page.getByText("Profile saved.")).toBeVisible();
+  await expect(page.getByText("Profile saved.").first()).toBeVisible();
 
   // Profile fact CRUD via real API + UI persistence
   const created = await request.post("/api/profile/facts", { data: { kind: "project", text: "E2E manual fact persistence" } });
@@ -20,8 +20,8 @@ test("sample profile through simulated send and data quality", async ({ page, re
   expect(empty.status()).toBe(400);
   const missing = await request.patch("/api/profile/facts/does-not-exist", { data: { text: "x" } });
   expect(missing.status()).toBe(404);
-  const edited = await request.patch(`/api/profile/facts/${createdBody.fact.id}`, { data: { kind: "project", text: "E2E manual fact edited" } });
-  expect(edited.status()).toBe(200);
+  const factEdited = await request.patch(`/api/profile/facts/${createdBody.fact.id}`, { data: { kind: "project", text: "E2E manual fact edited" } });
+  expect(factEdited.status()).toBe(200);
   await page.reload();
   await expect(page.getByText("E2E manual fact edited")).toBeVisible();
   const del = await request.delete(`/api/profile/facts/${createdBody.fact.id}`);
@@ -43,7 +43,7 @@ test("sample profile through simulated send and data quality", async ({ page, re
   await page.goto("/discover");
   await page.screenshot({ path: "docs/assets/discover.png", fullPage: true });
   await list.getByTestId("founder-link").first().click();
-  await expect(page.getByText("Evidence")).toBeVisible();
+  await expect(page.getByText("Evidence").first()).toBeVisible();
   await page.screenshot({ path: "docs/assets/founder.png", fullPage: true });
   await page.getByTestId("draft-email").click();
   await expect(page.getByTestId("email-body")).toBeVisible();
@@ -53,7 +53,7 @@ test("sample profile through simulated send and data quality", async ({ page, re
   await page.getByTestId("outreach-notes").fill("E2E notes persist.");
   await page.getByTestId("outreach-follow-up").fill("2026-12-20");
   await page.getByTestId("email-save").click();
-  await expect(page.getByText("Draft saved.")).toBeVisible();
+  await expect(page.getByText("Draft saved.").first()).toBeVisible();
   await page.reload();
   await expect(page.getByTestId("email-body")).toHaveValue(edited);
   await expect(page.getByTestId("outreach-notes")).toHaveValue("E2E notes persist.");
@@ -61,9 +61,9 @@ test("sample profile through simulated send and data quality", async ({ page, re
   await page.screenshot({ path: "docs/assets/email-editor.png", fullPage: true });
 
   await page.getByTestId("mark-ready").click();
-  await expect(page.getByText("Marked ready for review.")).toBeVisible();
+  await expect(page.getByText("Marked ready for review.").first()).toBeVisible();
   await page.getByTestId("approve-draft").click();
-  await expect(page.getByText("Approved for test send")).toBeVisible();
+  await expect(page.getByText("Approved for test send").first()).toBeVisible();
 
   const url = page.url();
   const id = url.split("/outreach/")[1]?.split("?")[0];
@@ -74,7 +74,7 @@ test("sample profile through simulated send and data quality", async ({ page, re
   await expect(page.getByTestId("outreach-status")).toContainText("Approved");
 
   await page.getByTestId("send-simulate").click();
-  await expect(page.getByText("Simulation successful. No email was delivered.")).toBeVisible();
+  await expect(page.getByText("Simulation successful. No email was delivered.").first()).toBeVisible();
   await expect(page.getByTestId("outreach-status")).toContainText("Simulated test sent");
 
   const patched = await request.patch(`/api/outreach/${id}`, {

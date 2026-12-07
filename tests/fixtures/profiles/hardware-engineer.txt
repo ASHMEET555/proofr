@@ -1,0 +1,10 @@
+Karan Malhotra
+Hardware Engineer
+Skills
+C++, embedded systems, IoT, electronics
+Experience
+Embedded engineer
+Projects
+IoT sensor device in C++
+Interests
+Hardware and IoT

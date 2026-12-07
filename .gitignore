@@ -56,3 +56,6 @@ next-env.d.ts
 /data/*.db-wal
 /data/*.db-shm
 /data/uploads/
+
+# ingest cache
+.cache/

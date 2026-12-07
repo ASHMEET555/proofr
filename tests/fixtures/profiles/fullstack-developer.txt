@@ -1,0 +1,10 @@
+Sana Iqbal
+Full-Stack Developer
+Skills
+React, TypeScript, Node.js, Next.js
+Experience
+Full-stack developer
+Projects
+Next.js dashboard with React
+Interests
+Developer tools and SaaS

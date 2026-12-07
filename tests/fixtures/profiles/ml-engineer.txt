@@ -1,0 +1,10 @@
+Priya Nair
+Machine Learning Engineer
+Skills
+Python, PyTorch, computer vision, NLP, model evaluation
+Experience
+ML Engineer building vision models
+Projects
+Image classification with PyTorch
+Interests
+AI research and healthtech

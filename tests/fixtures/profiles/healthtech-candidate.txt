@@ -1,0 +1,10 @@
+Aditi Rao
+Healthtech ML Engineer
+Skills
+Python, PyTorch, computer vision, medical imaging
+Experience
+ML engineer for healthcare workflows
+Projects
+Medical imaging analysis model
+Interests
+Healthtech and medical imaging
