@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-06T22:21:59.449Z",
+  "generatedAt": "2026-12-06T23:24:35.086Z",
   "databasePath": "data/aagaz.db",
-  "startups": 24,
-  "founders": 51,
-  "websites": 24,
-  "evidenceRows": 177,
+  "startups": 30,
+  "founders": 61,
+  "websites": 30,
+  "evidenceRows": 237,
   "confidence": {
-    "publicly_confirmed": 2,
+    "publicly_confirmed": 4,
     "domain_valid": 0,
     "inferred": 0,
     "unverified": 0,
     "invalid": 0,
-    "unknown": 49,
+    "unknown": 57,
     "missing": 0
   },
   "emailType": {
     "personal": 0,
-    "role": 2,
+    "role": 4,
     "unknown": 0,
-    "none": 49,
+    "none": 57,
     "missing": 0
   },
-  "startupsWithRequiredEvidence": 24,
-  "foundersWithRequiredEvidence": 51,
+  "startupsWithRequiredEvidence": 30,
+  "foundersWithRequiredEvidence": 61,
   "startupEvidenceCoveragePercent": 100,
   "founderEvidenceCoveragePercent": 100
 }

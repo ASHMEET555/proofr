@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+
+test("sample profile through simulated send and data quality", async ({ page, request }) => {
+  await page.goto("/");
+  await page.screenshot({ path: "docs/assets/dashboard.png", fullPage: true });
+
+  await page.goto("/profile");
+  await page.getByTestId("load-sample").click();
+  await expect(page.getByText("Loaded fictional Ananya Rao sample.")).toBeVisible();
+  await page.getByTestId("profile-save").click();
+  await expect(page.getByText("Profile saved.")).toBeVisible();
+  await page.screenshot({ path: "docs/assets/profile.png", fullPage: true });
+
+  await page.goto("/discover");
+  const list = page.getByTestId("discover-list");
+  await expect(list).toBeVisible();
+  await expect(list.getByTestId("founder-link").first()).toBeVisible();
+  await page.screenshot({ path: "docs/assets/discover.png", fullPage: true });
+  await list.getByTestId("founder-link").first().click();
+  await expect(page.getByText("Evidence")).toBeVisible();
+  await page.screenshot({ path: "docs/assets/founder.png", fullPage: true });
+  await page.getByTestId("draft-email").click();
+  await expect(page.getByTestId("email-body")).toBeVisible();
+
+  const edited = "E2E persistence check. Fictional Ananya Rao only.";
+  await page.getByTestId("email-body").fill(edited);
+  await page.getByTestId("outreach-notes").fill("E2E notes persist.");
+  await page.getByTestId("outreach-follow-up").fill("2026-12-20");
+  await page.getByTestId("email-save").click();
+  await expect(page.getByText("Draft saved.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId("email-body")).toHaveValue(edited);
+  await expect(page.getByTestId("outreach-notes")).toHaveValue("E2E notes persist.");
+  await expect(page.getByTestId("outreach-follow-up")).toHaveValue("2026-12-20");
+  await page.screenshot({ path: "docs/assets/email-editor.png", fullPage: true });
+
+  await page.getByTestId("mark-ready").click();
+  await expect(page.getByText("Marked ready for review.")).toBeVisible();
+  await page.getByTestId("approve-draft").click();
+  await expect(page.getByText("Approved for test send")).toBeVisible();
+
+  const url = page.url();
+  const id = url.split("/outreach/")[1]?.split("?")[0];
+  const blocked = await request.post(`/api/outreach/${id}/send`, {
+    data: { requestedTo: "founder@postman.com" },
+  });
+  expect(blocked.status()).toBe(403);
+  await expect(page.getByTestId("outreach-status")).toContainText("Approved");
+
+  await page.getByTestId("send-simulate").click();
+  await expect(page.getByText("Simulation successful. No email was delivered.")).toBeVisible();
+  await expect(page.getByTestId("outreach-status")).toContainText("Simulated test sent");
+
+  const patched = await request.patch(`/api/outreach/${id}`, {
+    data: { status: "test_sent" },
+  });
+  expect(patched.status()).toBe(400);
+
+  await page.goto("/outreach");
+  await expect(page.getByText("Open editor").first()).toBeVisible();
+  await expect(page.getByTestId("outreach-notes").first()).toHaveValue("E2E notes persist.");
+  await page.screenshot({ path: "docs/assets/outreach.png", fullPage: true });
+
+  await page.goto("/data-quality");
+  await expect(page.getByText("Startup sample credibility")).toBeVisible();
+  await expect(page.getByText("Startups")).toBeVisible();
+  await expect(page.getByText("30").first()).toBeVisible();
+  await page.screenshot({ path: "docs/assets/data-quality.png", fullPage: true });
+});

@@ -91,7 +91,7 @@ export default async function DiscoverPage({ searchParams }: Props) {
             </p>
           ) : null}
 
-          <ol className="flex flex-col gap-4">
+          <ol className="flex flex-col gap-4" data-testid="discover-list">
             {ranked.map((row, index) => (
               <li key={row.startup.id} className="rounded-lg border p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -117,6 +117,7 @@ export default async function DiscoverPage({ searchParams }: Props) {
                       key={founder.id}
                       href={`/founders/${founder.id}`}
                       className="text-sm underline underline-offset-2"
+                      data-testid="founder-link"
                     >
                       {founder.name}
                     </Link>

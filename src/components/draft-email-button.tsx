@@ -39,7 +39,7 @@ export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <Button type="button" disabled={busy} onClick={() => void openDraft()}>
+      <Button type="button" disabled={busy} data-testid="draft-email" onClick={() => void openDraft()}>
         {existingOutreachId ? "Open email draft" : "Draft personalized email"}
       </Button>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}

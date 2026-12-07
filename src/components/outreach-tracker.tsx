@@ -126,6 +126,7 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
                   <td className="p-3">
                     <Input
                       type="date"
+                      data-testid="outreach-follow-up"
                       defaultValue={row.followUpOn ?? ""}
                       className="h-8 w-[9.5rem]"
                       disabled={busyId === row.id}
@@ -138,6 +139,7 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
                   </td>
                   <td className="p-3">
                     <Input
+                      data-testid="outreach-notes"
                       defaultValue={row.notes ?? ""}
                       className="h-8 min-w-[8rem]"
                       disabled={busyId === row.id}

@@ -159,7 +159,7 @@ export function OutreachEditor({
           {founderName} at {companyName}
         </p>
         <p className="text-muted-foreground">Match score: {matchScore.toFixed(3)}</p>
-        <p className="mt-2">
+        <p className="mt-2" data-testid="outreach-status">
           Status:{" "}
           <Badge variant="secondary">
             {status === "test_sent" ? testSentLabel(outreachMode) : statusLabel(status)}
@@ -195,12 +195,19 @@ export function OutreachEditor({
       </div>
       <div className="grid gap-2">
         <Label htmlFor="notes">Notes</Label>
-        <Textarea id="notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <Textarea
+          id="notes"
+          data-testid="outreach-notes"
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+        />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="follow-up">Follow-up date (YYYY-MM-DD)</Label>
         <Input
           id="follow-up"
+          data-testid="outreach-follow-up"
           value={followUpOn}
           onChange={(e) => setFollowUpOn(e.target.value)}
           placeholder="2026-12-15"
@@ -216,12 +223,19 @@ export function OutreachEditor({
         <Button type="button" variant="outline" disabled={busy} onClick={() => void regenerate()}>
           Regenerate
         </Button>
-        <Button type="button" variant="secondary" disabled={busy} onClick={() => void markReady()}>
+        <Button
+          type="button"
+          variant="secondary"
+          data-testid="mark-ready"
+          disabled={busy}
+          onClick={() => void markReady()}
+        >
           Mark ready
         </Button>
         <Button
           type="button"
           variant="secondary"
+          data-testid="approve-draft"
           disabled={busy || (status !== "ready" && status !== "approved")}
           onClick={() => void approve()}
         >
@@ -229,6 +243,7 @@ export function OutreachEditor({
         </Button>
         <Button
           type="button"
+          data-testid="send-simulate"
           disabled={busy || status !== "approved"}
           onClick={() => void sendTest()}
         >

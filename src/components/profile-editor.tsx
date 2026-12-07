@@ -107,7 +107,13 @@ export function ProfileEditor({ initial }: Props) {
             if (file) void uploadCv(file);
           }}
         />
-        <Button type="button" variant="outline" disabled={busy} onClick={() => void loadSample()}>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={busy}
+          data-testid="load-sample"
+          onClick={() => void loadSample()}
+        >
           Load sample CV
         </Button>
         <Button type="button" variant="ghost" disabled={busy} onClick={() => void refresh()}>
@@ -157,7 +163,7 @@ export function ProfileEditor({ initial }: Props) {
             defaultValue={listToText(profile?.locations ?? [])}
           />
         </div>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" disabled={busy} data-testid="profile-save">
           Save profile
         </Button>
       </form>

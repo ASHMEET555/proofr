@@ -1,27 +1,22 @@
 # Data quality
 
-Collection date: 7 December 2026.
+Collection date: 7 December 2026. Numbers from `npm run data:report` after loading `data/*.csv`.
 
-Numbers below are copied from `data/quality_report.json`, produced by `npm run data:report` after `npm run db:reset`.
-
-- Startups: 24
-- Founders: 51
-- Official websites verified: 24
-- Evidence rows: 177
-- Publicly confirmed emails: 2
-- Role-based emails: 2
+- Startups: 30
+- Founders: 61
+- Official websites: 30
+- Evidence rows: 237
+- Publicly confirmed emails: 4
+- Role-based emails: 4
 - Personal emails: 0
-- Inferred addresses: 0
-- Unknown addresses: 49
-- Invalid addresses: 0
-- Unverified addresses: 0
-- Companies with a hiring note: 0
-- Required evidence coverage: 100% of startups and 100% of founders
+- Inferred: 0
+- Unknown: 57
+- Invalid / unverified: 0
+- Hiring notes: 0
+- Required evidence coverage: 100% startups, 100% founders
 
-The two public addresses are role inboxes printed on the company page: `support@upstox.com` and `press@unacademy.com`. Both domains returned MX records. That detail is `mx_present_not_a_deliverability_proof`. It does not mean the mailbox exists.
+Role inboxes stored from company pages: `support@upstox.com`, `press@unacademy.com`, `india@kissflow.com`, `press@mydukaan.io`. MX is not proof of a mailbox.
 
-No personal founder address was printed on the pages that were kept. No address was inferred.
+Phase 7 additions (official pages only): Cashfree Payments, Kissflow, Dukaan, InMobi, Freshworks, Delhivery.
 
-The sample is under the 30-company floor. A company was added only when its own site named a person and a role and supported an India office, headquarters, or an explicit India base. Razorpay's about page gives a Bengaluru headquarters and says the company was founded by IIT Roorkee alumni, without naming them. Groww, CRED, Khatabook, ToolJet, Orange Health, Porter, BharatPe, Paytm, Policybazaar, and several others loaded and did not name a founder. BrowserStack names Ritesh Arora and Nakul Aggarwal, and the India lines on that page are an award and an IIT Bombay gift, not an office. Meesho, Shiprocket, Ather, Zenoti's leadership title, Hevo, Darwinbox, and MoEngage did not return a usable page. Those companies were left out.
-
-The test fixture under `tests/fixtures/` is still the fictional Nila Labs sample. `npm test` uses that fixture. `npm run db:reset` loads `data/`.
+Still excluded when the official page did not name a person or an India office: Razorpay, Groww, CRED, BrowserStack (founders named, India office not stated), and others listed in earlier progress notes.

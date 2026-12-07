@@ -11,7 +11,10 @@
     "db:seed": "tsx scripts/db-seed.ts",
     "db:reset": "tsx scripts/db-reset.ts",
     "data:report": "tsx scripts/data-report.ts",
-    "matching:examples": "tsx scripts/matching-examples.ts"
+    "matching:examples": "tsx scripts/matching-examples.ts",
+    "test:e2e": "playwright test",
+    "sample:pdf": "tsx scripts/generate-ananya-pdf.ts",
+    "docs:methodology-docx": "tsx scripts/export-methodology-docx.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -32,13 +35,16 @@
     "unpdf": "^2.2.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "docx": "^9.16.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "pdf-lib": "^1.17.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
