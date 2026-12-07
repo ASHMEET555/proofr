@@ -1,6 +1,10 @@
 # Deploying Aagaz on Vercel
 
+Aagaz is **already deployed**. Observed production URL: **https://aagaz-three.vercel.app**
+
 Aagaz is a **Next.js App Router** app with a **SQLite** database (`node:sqlite`). There is no separate backend service—the Route Handlers and Server Components talk to SQLite directly.
+
+**Local:** `DATABASE_PATH` defaults to `data/aagaz.db` (persistent on disk). **Hosted:** `VERCEL=1` forces `/tmp/aagaz.db`. That file is **ephemeral** and **not shared** across Fluid lambdas. Do not describe the Vercel demo as a persistent multi-user database. The UI restores profile/drafts from a browser snapshot when `/tmp` is empty.
 
 ## CSV files on Vercel
 
@@ -68,15 +72,16 @@ vercel --prod
 4. `/discover` → founder list renders.
 5. `/data-quality` → **30** startups.
 
-## Merging feature work to `main`
+## Redeploy
+
+Push the branch Vercel is connected to (typically `main`). This documentation branch is **not** merged by the docs task.
 
 ```powershell
-cd "e:\lets get hired\Assignments\proofr"
+# Only when you intend to ship:
 git checkout main
 git pull origin main
-git merge feat/aagaz-data-ingestion
-# resolve conflicts if any
+# merge the feature you want, then:
 git push origin main
 ```
 
-Vercel can track `main` for automatic deploys.
+Vercel rebuilds on that push. Confirm Node 22+ and `OUTREACH_MODE=simulation`. Do not set `DATABASE_PATH=data/aagaz.db` on Vercel.
