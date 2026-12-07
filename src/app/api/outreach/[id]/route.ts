@@ -1,4 +1,4 @@
-import { getOutreachById, patchOutreach } from "@/lib/outreach/repository";
+import { getOutreachById, patchOutreach, upsertOutreachRecord, type OutreachRecord } from "@/lib/outreach/repository";
 
 export const runtime = "nodejs";
 
@@ -13,6 +13,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   try {
     const { id } = await context.params;
     const body = (await request.json()) as Record<string, unknown>;
+    if (!getOutreachById(id) && body.record && typeof body.record === "object") {
+      upsertOutreachRecord(body.record as OutreachRecord);
+    }
     const record = patchOutreach(id, {
       subject: typeof body.subject === "string" ? body.subject : undefined,
       body: typeof body.body === "string" ? body.body : undefined,

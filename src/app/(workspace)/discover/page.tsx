@@ -78,7 +78,7 @@ export default async function DiscoverPage({ searchParams }: Props) {
                       <p className="mt-2 text-xs text-muted-foreground">Source: official company evidence on founder profile · {founder.email ? `Contact: ${founder.confidence ?? "unknown"} confidence` : "Contact: unknown email"}</p>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
                         <Link href={`/founders/${founder.id}`} className="inline-flex min-h-10 items-center rounded-lg border px-3 text-sm font-medium">Open profile</Link>
-                        <DraftEmailButton founderId={founder.id} existingOutreachId={getOutreachByFounderId(founder.id)?.id} />
+                        <DraftEmailButton founderId={founder.id} existingOutreachId={getOutreachByFounderId(founder.id)?.id} founderName={founder.name} companyName={row.startup.name} matchScore={row.score} />
                       </div>
                     </div>
                   </div>

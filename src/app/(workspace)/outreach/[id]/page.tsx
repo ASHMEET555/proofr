@@ -16,7 +16,7 @@ export default async function OutreachPage({ params }: Props) {
   await connection();
   const { id } = await params;
   const record = getOutreachById(id);
-  if (!record) return <OutreachHydrate id={id} />;
+  if (!record) return <OutreachHydrate id={id} outreachMode={outreachMode()} />;
   const bundle = getFounderBundle(record.founderId);
   if (!bundle) notFound();
   const profile = getUserProfile();

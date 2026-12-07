@@ -1,4 +1,5 @@
 import { sendOutreachDraft } from "@/lib/outreach/send";
+import { getOutreachById, upsertOutreachRecord, type OutreachRecord } from "@/lib/outreach/repository";
 
 export const runtime = "nodejs";
 
@@ -9,6 +10,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     const body = (await request.json()) as Record<string, unknown>;
     requestedTo =
       typeof body.requestedTo === "string" ? body.requestedTo : undefined;
+    if (body.record && typeof body.record === "object" && !getOutreachById(id)) {
+      upsertOutreachRecord(body.record as OutreachRecord);
+    }
   } catch {
     requestedTo = undefined;
   }

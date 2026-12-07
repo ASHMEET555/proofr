@@ -49,10 +49,18 @@ export function OutreachEditor({
 
   async function patch(patch: Record<string, unknown>, success: string) {
     setBusy(true);
+    const merged = {
+      ...record,
+      subject,
+      body,
+      notes: notes || null,
+      followUpOn: followUpOn || null,
+      ...patch,
+    };
     const res = await fetch(`/api/outreach/${record.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch),
+      body: JSON.stringify({ ...patch, record: merged }),
     });
     const data = (await res.json()) as { record?: OutreachRecord; error?: string };
     setBusy(false);
@@ -123,7 +131,9 @@ export function OutreachEditor({
     const res = await fetch(`/api/outreach/${record.id}/send`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({}),
+      body: JSON.stringify({
+        record: { ...record, subject, body, notes: notes || null, followUpOn: followUpOn || null, status: "approved" },
+      }),
     });
     const data = (await res.json()) as {
       record?: OutreachRecord;

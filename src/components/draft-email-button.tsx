@@ -3,16 +3,19 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { persistOutreachRecord } from "@/lib/outreach/storage";
+import { loadStoredOutreach, persistOutreachRecord } from "@/lib/outreach/storage";
 import type { OutreachRecord } from "@/lib/outreach/repository";
 import { PROFILE_STORAGE_KEY } from "@/lib/profile/snapshot";
 
 type Props = {
   founderId: string;
   existingOutreachId?: string | null;
+  founderName?: string;
+  companyName?: string;
+  matchScore?: number;
 };
 
-export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
+export function DraftEmailButton({ founderId, existingOutreachId, founderName, companyName, matchScore }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +32,7 @@ export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
           body: profileRaw,
         });
       }
-      if (existingOutreachId) {
+      if (existingOutreachId && loadStoredOutreach().some((row) => row.id === existingOutreachId)) {
         router.push(`/outreach/${existingOutreachId}`);
         return;
       }
@@ -45,7 +48,12 @@ export function DraftEmailButton({ founderId, existingOutreachId }: Props) {
       const data = (await res.json()) as { id?: string; record?: OutreachRecord; error?: string };
       if (!res.ok) throw new Error(data.error ?? "Draft failed.");
       if (data.record) {
-        persistOutreachRecord(data.record);
+        persistOutreachRecord({
+          ...data.record,
+          founderName,
+          companyName,
+          matchScore,
+        });
         await fetch("/api/outreach/hydrate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
