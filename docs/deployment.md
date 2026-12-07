@@ -2,6 +2,10 @@
 
 Aagaz is a **Next.js App Router** app with a **SQLite** database (`node:sqlite`). There is no separate backend service—the Route Handlers and Server Components talk to SQLite directly.
 
+## CSV files on Vercel
+
+`next.config.ts` sets `outputFileTracingIncludes` so `data/startups.csv`, `founders.csv`, `sources.csv`, and `schema.sql` ship with each serverless function. Without that, auto-seed throws `missing file startups.csv` (digest 27275480).
+
 ## What works on Vercel
 
 - UI, matching, email templates, outreach APIs
