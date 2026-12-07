@@ -69,7 +69,7 @@ export function OutreachEditor({
       return null;
     }
     setStatus(data.record.status);
-    persistOutreachRecord(data.record);
+    persistOutreachRecord({ ...data.record, founderName, companyName });
     toast.success(success);
     return data.record;
   }
@@ -151,7 +151,7 @@ export function OutreachEditor({
       return;
     }
     setStatus(data.record.status);
-    persistOutreachRecord(data.record);
+    persistOutreachRecord({ ...data.record, founderName, companyName });
     toast.success(data.message ?? "Send completed.");
   }
 

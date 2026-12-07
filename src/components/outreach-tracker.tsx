@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,7 @@ import {
   type OutreachStatus,
 } from "@/lib/outreach/status";
 import type { OutreachListItem } from "@/lib/outreach/repository";
+import { loadStoredOutreach, persistOutreachRecord } from "@/lib/outreach/storage";
 
 const FILTER_STATUSES: OutreachStatus[] = [
   "draft",
@@ -31,39 +31,94 @@ type Props = {
   initialStatus?: string;
 };
 
+function mergeRows(server: OutreachListItem[]): OutreachListItem[] {
+  const map = new Map<string, OutreachListItem>();
+  for (const row of server) map.set(row.id, row);
+  for (const row of loadStoredOutreach()) {
+    const prev = map.get(row.id);
+    map.set(row.id, {
+      ...prev,
+      ...row,
+      founderName: row.founderName ?? prev?.founderName ?? "Founder",
+      companyName: row.companyName ?? prev?.companyName ?? "Company",
+    });
+  }
+  return [...map.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
 export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Props) {
-  const router = useRouter();
+  const [merged, setMerged] = useState<OutreachListItem[]>(rows);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [q, setQ] = useState(initialQ);
+  const [status, setStatus] = useState(initialStatus);
+
+  useEffect(() => {
+    setMerged(mergeRows(rows));
+  }, [rows]);
+
+  const visible = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return merged.filter((row) => {
+      if (status && row.status !== status) return false;
+      if (!query) return true;
+      return `${row.founderName} ${row.companyName} ${row.subject}`.toLowerCase().includes(query);
+    });
+  }, [merged, q, status]);
 
   async function patchRow(id: string, patch: Record<string, unknown>) {
+    const current = merged.find((row) => row.id === id);
     setBusyId(id);
     const res = await fetch(`/api/outreach/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch),
+      body: JSON.stringify({ ...patch, record: current ? { ...current, ...patch } : undefined }),
     });
-    const data = (await res.json()) as { error?: string };
+    const data = (await res.json()) as { record?: OutreachListItem; error?: string };
     setBusyId(null);
     if (!res.ok) {
       toast.error(data.error ?? "Update failed.");
       return;
     }
+    if (data.record) persistOutreachRecord({ ...current, ...data.record });
+    setMerged(mergeRows(rows));
     toast.success("Outreach updated.");
-    router.refresh();
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <form className="flex flex-wrap gap-3" method="get">
+      <div className="flex flex-wrap gap-2">
+        {FILTER_STATUSES.map((value) => {
+          const n = merged.filter((row) => row.status === value).length;
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setStatus(status === value ? "" : value)}
+              className={`rounded-full border px-3 py-1.5 text-xs ${status === value ? "bg-primary text-primary-foreground" : "bg-card"}`}
+            >
+              {statusLabel(value)} · <span className="tabular">{n}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <form
+        className="flex flex-wrap gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
         <Input
           name="q"
           placeholder="Search founder or company"
-          defaultValue={initialQ}
+          value={q}
+          onChange={(event) => setQ(event.target.value)}
           className="max-w-sm"
         />
         <select
           name="status"
-          defaultValue={initialStatus}
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
           className="h-9 rounded-md border px-3 text-sm"
         >
           <option value="">All statuses</option>
@@ -76,8 +131,17 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
         <Button type="submit">Apply</Button>
       </form>
 
-      {rows.length === 0 ? (
-        <div className="rounded-xl bg-muted/50 p-6 text-center"><p className="font-medium">Your networking pipeline starts with your first draft.</p><p className="mt-1 text-sm text-muted-foreground">Drafts you save will show up here.</p><Link href="/discover" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground">Discover founders</Link></div>
+      {visible.length === 0 ? (
+        <div className="rounded-xl bg-muted/50 p-6 text-center">
+          <p className="font-medium">Your networking pipeline starts with your first draft.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Drafts you save will show up here.</p>
+          <Link
+            href="/discover"
+            className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground"
+          >
+            Discover founders
+          </Link>
+        </div>
       ) : (
         <div className="overflow-x-auto rounded-md border">
           <table className="w-full min-w-[960px] text-left text-sm">
@@ -95,7 +159,7 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {visible.map((row) => (
                 <tr key={row.id} className="border-b last:border-0 align-top">
                   <td className="p-3">{row.founderName}</td>
                   <td className="p-3">{row.companyName}</td>
@@ -113,9 +177,9 @@ export function OutreachTracker({ rows, initialQ = "", initialStatus = "" }: Pro
                         }}
                       >
                         <option value="">Change status</option>
-                        {nextPatchableStatuses(row.status).map((status) => (
-                          <option key={status} value={status}>
-                            {statusLabel(status)}
+                        {nextPatchableStatuses(row.status).map((value) => (
+                          <option key={value} value={value}>
+                            {statusLabel(value)}
                           </option>
                         ))}
                       </select>

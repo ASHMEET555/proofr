@@ -69,7 +69,17 @@ export default async function FounderPage({ params }: Props) {
             <h2 className="font-semibold">Contact</h2>
             {emailKnown ? <dl className="mt-2 space-y-2 text-sm"><div><dt className="text-muted-foreground">Public email</dt><dd>{bundle.founder.email}</dd></div><div><dt className="text-muted-foreground">Type</dt><dd>{show(bundle.founder.emailType)}</dd></div><div><dt className="text-muted-foreground">Confidence</dt><dd>{show(bundle.founder.verificationStatus ?? bundle.founder.confidence)}</dd></div>{bundle.founder.contactSourceUrl && <div><a className="text-primary underline underline-offset-2" href={bundle.founder.contactSourceUrl} rel="noreferrer" target="_blank">Contact source ↗</a></div>}</dl>
             : <p className="mt-2 text-sm leading-6 text-muted-foreground">Unknown email — no public address found. Unknown does not mean the founder has no email. Drafts still work; founder addresses cannot be contacted.</p>}
-            {profile && <div className="mt-4"><DraftEmailButton founderId={bundle.founder.id} existingOutreachId={outreach?.id} founderName={bundle.founder.name} companyName={bundle.startup.name} matchScore={match?.score} /></div>}
+            {profile && (
+              <div className="mt-4">
+                <DraftEmailButton
+                  founderId={bundle.founder.id}
+                  existingOutreachId={outreach?.id}
+                  founderName={bundle.founder.name}
+                  companyName={bundle.startup.name}
+                  matchScore={match?.score}
+                />
+              </div>
+            )}
           </section>
         </aside>
       </div>

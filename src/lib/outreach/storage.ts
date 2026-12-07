@@ -20,6 +20,14 @@ export function loadStoredOutreach(): StoredOutreach[] {
 
 export function persistOutreachRecord(record: StoredOutreach): void {
   if (typeof window === "undefined") return;
-  const next = [record, ...loadStoredOutreach().filter((row) => row.id !== record.id)].slice(0, 8);
+  const prev = loadStoredOutreach().find((row) => row.id === record.id);
+  const merged: StoredOutreach = {
+    ...prev,
+    ...record,
+    founderName: record.founderName ?? prev?.founderName,
+    companyName: record.companyName ?? prev?.companyName,
+    matchScore: record.matchScore ?? prev?.matchScore,
+  };
+  const next = [merged, ...loadStoredOutreach().filter((row) => row.id !== record.id)].slice(0, 8);
   window.localStorage.setItem(OUTREACH_STORAGE_KEY, JSON.stringify(next));
 }
